@@ -241,6 +241,35 @@ input[type=range]{ accent-color:var(--mem); width:170px; }
 .controls output{ font-family:"IBM Plex Mono",monospace; font-size:.72rem;
   color:var(--mem); font-variant-numeric:tabular-nums; min-width:5.5ch; }
 
+
+/* ---------- exercícios ---------- */
+.ex{ border-top:2px solid var(--hard); padding-top:.9rem; margin:2.6rem 0 0; }
+.ex-head{ display:grid; grid-template-columns:3.4rem minmax(0,1fr) auto;
+  gap:.4rem 1rem; align-items:baseline; margin-bottom:1.1rem; }
+.ex-id{ font-family:"IBM Plex Mono",monospace; font-size:1rem; font-weight:600; color:var(--mem); }
+.ex-title{ font-family:"Archivo",sans-serif; font-size:1.14rem; font-weight:600;
+  letter-spacing:-.008em; text-wrap:balance; }
+.ex-ref{ font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); white-space:nowrap; }
+.ex-body{ display:grid; grid-template-columns:minmax(0,1fr); }
+.ex-body > *{ max-width:66ch; }
+.ex-body .eq{ grid-column:1; max-width:none; }
+.ex-q{ font-size:1rem; }
+.stp{ margin:1.5rem 0 .2rem; }
+.stp .n{ display:inline-grid; place-items:center; width:1.35rem; height:1.35rem;
+  border:1px solid var(--rule); font-family:"IBM Plex Mono",monospace; font-size:.72rem;
+  color:var(--ink-2); margin-right:.55rem; vertical-align:.06rem; }
+.ans{ background:var(--surface); border-top:1px solid var(--geo); border-bottom:1px solid var(--geo);
+  padding:.9rem 1.1rem .6rem; margin:1.5rem 0; max-width:none; }
+.ans .lbl{ font-family:"IBM Plex Mono",monospace; font-size:.64rem; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--geo); display:block; }
+.ans .eq{ margin:.35rem 0 .1rem; }
+.ans p{ margin:.5rem 0 .5rem; }
+.chk{ font-size:.95rem; color:var(--ink-2); border-left:2px solid var(--rule);
+  padding-left:1rem; margin-top:1.5rem; }
+.chk b{ color:var(--ink); }
+.ex-body ul.tick{ font-size:.95rem; color:var(--ink-2); }
+
 /* ---------- misc ---------- */
 ul.tick{ list-style:none; padding-left:0; }
 ul.tick li{ position:relative; padding-left:1.35rem; margin-bottom:.55rem; }
@@ -284,6 +313,7 @@ ol.steps li{ margin-bottom:.6rem; }
       <a href="#s8">§8 Equilíbrio</a>
       <a href="#s9">§9 Consequências</a>
       <a href="#s10">§10 Exemplo</a>
+      <a href="#s11">§11 Exercícios</a>
     </nav>
   </div>
 </div>
@@ -720,8 +750,8 @@ ol.steps li{ margin-bottom:.6rem; }
               <line x1="100" y1="95" x2="152" y2="95" marker-end="url(#ar3)"/>
             </g>
             <circle cx="100" cy="95" r="3" fill="currentColor"/>
-            <text x="108" y="66" class="mono" font-size="11" fill="#2a78d6">κ₂ = 1/R</text>
-            <text x="112" y="112" class="mono" font-size="11" fill="#eb6834">κ₁ = 0</text>
+            <text x="108" y="66" class="mono" font-size="11" fill="#2a78d6">κ₁ = 0</text>
+            <text x="112" y="112" class="mono" font-size="11" fill="#eb6834">κ₂ = 1/R</text>
             <text x="10" y="196" class="mono" font-size="11" fill="currentColor" opacity="0.65">direções principais</text>
           </g>
           <defs>
@@ -1289,6 +1319,302 @@ ol.steps li{ margin-bottom:.6rem; }
     </div>
   </section>
 
+  <!-- ======================= §11 EXERCÍCIOS ======================= -->
+  <section id="s11" class="full">
+    <div class="sechead">
+      <span class="secnum">§ 11</span>
+      <div>
+        <h2>Exercícios resolvidos</h2>
+        <p class="sub">Seis problemas, do cálculo geométrico ao dimensionamento. Cada um verifica uma parte diferente da máquina.</p>
+      </div>
+    </div>
+
+    <!-- E1 -->
+    <div class="ex full">
+      <div class="ex-head">
+        <span class="ex-id">E1</span>
+        <span class="ex-title">Geometria completa de uma casca cilíndrica</span>
+        <span class="ex-ref">ver §2</span>
+      </div>
+      <div class="ex-body">
+        <p class="ex-q"><b>Enunciado.</b> Para \(\mathbf r(\theta^1,\theta^2)=(x,\;R\cos\theta,\;R\sin\theta)\)
+        com \(\theta^1=x\) e \(\theta^2=\theta\), obtenha \(a_{\alpha\beta}\), \(a\), \(\Gamma^{\lambda}_{\alpha\beta}\),
+        \(a_3\), \(b_{\alpha\beta}\), \(b^{\alpha}_{\beta}\), \(K\), \(H\) e as curvaturas principais.</p>
+
+        <p class="stp"><span class="n">1</span> Base covariante, por diferenciação direta:</p>
+        <div class="eq"><div class="body">$$ a_1=\mathbf r_{,x}=(1,0,0),\qquad
+        a_2=\mathbf r_{,\theta}=(0,\,-R\sin\theta,\;R\cos\theta) $$</div><div class="num">E1.1</div></div>
+
+        <p class="stp"><span class="n">2</span> Métrica e seu determinante:</p>
+        <div class="eq"><div class="body">$$ a_{\alpha\beta}=\begin{pmatrix}1&0\\[2pt]0&R^{2}\end{pmatrix},\qquad
+        a=\det(a_{\alpha\beta})=R^{2},\qquad
+        a^{\alpha\beta}=\begin{pmatrix}1&0\\[2pt]0&R^{-2}\end{pmatrix} $$</div><div class="num">E1.2</div></div>
+
+        <p class="stp"><span class="n">3</span> <b>Cuidado com a orientação.</b> O produto vetorial dá
+        \(a_1\times a_2=(0,\,-R\cos\theta,\,-R\sin\theta)\), que aponta <em>para o eixo</em>. A ordem
+        das coordenadas é o que fixa a orientação; para manter a convenção desta aula (normal
+        exterior) tomamos</p>
+        <div class="eq"><div class="body">$$ a_3=-\frac{a_1\times a_2}{\sqrt a}=(0,\;\cos\theta,\;\sin\theta) $$</div><div class="num">E1.3</div></div>
+        <p>Equivalentemente, bastaria numerar \((\theta^1,\theta^2)=(\theta,x)\). O que não se pode é
+        misturar as duas escolhas: \(b_{\alpha\beta}\) é <em>linear</em> em \(a_3\) e troca de sinal
+        junto — e \(\varepsilon_{\alpha\beta}\) acompanha a mesma orientação.</p>
+
+        <p class="stp"><span class="n">4</span> Como \(a_{\alpha\beta}\) é constante, todos os
+        símbolos de Christoffel se anulam: \(\Gamma^{\lambda}_{\alpha\beta}=0\). Nesse sistema,
+        derivada covariante = derivada parcial.</p>
+
+        <p class="stp"><span class="n">5</span> Segunda forma, por \(b_{\alpha\beta}=a_3\!\cdot a_{\alpha,\beta}\).
+        As únicas derivadas segundas não nulas são \(a_{2,2}=(0,-R\cos\theta,-R\sin\theta)=-R\,a_3\):</p>
+        <div class="eq"><div class="body">$$ b_{\alpha\beta}=\begin{pmatrix}0&0\\[2pt]0&-R\end{pmatrix},
+        \qquad
+        b^{\alpha}_{\beta}=a^{\alpha\lambda}b_{\lambda\beta}=\begin{pmatrix}0&0\\[2pt]0&-1/R\end{pmatrix} $$</div><div class="num">E1.4</div></div>
+
+        <div class="ans">
+          <span class="lbl">Resposta</span>
+          <div class="eq"><div class="body">$$ K=\det(b^{\alpha}_{\beta})=0,\qquad
+          H=-\tfrac12\,b^{\alpha}_{\alpha}=\frac{1}{2R},\qquad
+          \kappa_1=0,\quad \kappa_2=\frac1R $$</div><div class="num"></div></div>
+        </div>
+
+        <p class="chk"><b>Confira.</b> \(K=0\) confirma que o cilindro é isométrico ao plano — pode-se
+        enrolar papel nele. Codazzi \(b_{\alpha\beta|\lambda}=b_{\alpha\lambda|\beta}\) é satisfeita
+        trivialmente, pois \(b_{\alpha\beta}\) é constante e \(\Gamma=0\). E o cilindro é
+        <em>não umbilical</em> (\(\kappa_1\neq\kappa_2\)): é exatamente por isso que ele é o caso
+        crítico da correção de Sanders (§5.4).</p>
+      </div>
+    </div>
+
+    <!-- E2 -->
+    <div class="ex full">
+      <div class="ex-head">
+        <span class="ex-id">E2</span>
+        <span class="ex-title">Modo inextensional de um anel cilíndrico</span>
+        <span class="ex-ref">ver §5, §9.4</span>
+      </div>
+      <div class="ex-body">
+        <p class="ex-q"><b>Enunciado.</b> Num cilindro, considere campos independentes de \(x\) e com
+        \(u_1=0\). Mostre que existe uma família de deformações com \(\gamma_{\alpha\beta}\equiv0\) e
+        calcule a mudança de curvatura correspondente.</p>
+
+        <p class="stp"><span class="n">1</span> Da eq. (16), com \(\Gamma=0\) e \(b_{22}=-R\):</p>
+        <div class="eq"><div class="body">$$ \gamma_{22}=u_{2|2}-b_{22}w=\frac{\partial u_2}{\partial\theta}+R\,w $$</div><div class="num">E2.1</div></div>
+        <p>Em componente física, com o deslocamento circunferencial \(v=u_2/R\):</p>
+        <div class="eq hi mem"><div class="body">$$ \gamma_{ss}=\frac{\gamma_{22}}{R^{2}}
+        =\frac1R\Big(\frac{\partial v}{\partial\theta}+w\Big)=0
+        \qquad\Longleftrightarrow\qquad w=-\frac{\partial v}{\partial\theta} $$</div><div class="num">E2.2</div></div>
+        <p>Uma condição só, sobre duas funções: <strong>há uma família infinita de soluções</strong> —
+        os modos inextensionais.</p>
+
+        <p class="stp"><span class="n">2</span> Rotação da normal, pela eq. (15), com \(b^2_2=-1/R\)
+        e \(u_2=Rv\):</p>
+        <div class="eq"><div class="body">$$ \varphi_2=w_{,\theta}+b^{2}_{2}u_2=w_{,\theta}-v $$</div><div class="num">E2.3</div></div>
+
+        <p class="stp"><span class="n">3</span> Mudança de curvatura, eq. (18), usando
+        \(v_{,\theta}=-w\) da condição inextensional:</p>
+        <div class="eq"><div class="body">$$ \rho_{22}=-\varphi_{2|2}=-\big(w_{,\theta\theta}-v_{,\theta}\big)
+        =-\big(w_{,\theta\theta}+w\big),
+        \qquad
+        \rho_{ss}=-\frac{1}{R^{2}}\Big(\frac{\partial^{2}w}{\partial\theta^{2}}+w\Big) $$</div><div class="num">E2.4</div></div>
+
+        <p class="stp"><span class="n">4</span> Tome \(v=a\sin n\theta\), logo \(w=-a\,n\cos n\theta\):</p>
+        <div class="ans">
+          <span class="lbl">Resposta</span>
+          <div class="eq"><div class="body">$$ \gamma_{\alpha\beta}\equiv0,
+          \qquad
+          \rho_{ss}=-\frac{a\,n\,(n^{2}-1)}{R^{2}}\,\cos n\theta $$</div><div class="num"></div></div>
+        </div>
+
+        <p class="chk"><b>Confira.</b> Para \(n=1\) o resultado é <em>zero</em> — e de fato \(n=1\) é
+        a translação rígida do anel, que não pode gerar deformação nenhuma. Para \(n\ge2\) temos
+        flexão pura: energia de membrana nula, energia de flexão finita. É a razão física de uma lata
+        vazia amassar num padrão de losangos e de uma casca esférica fechada não fazer isso (§9.4).
+        Note ainda que aqui \(\omega=\tfrac12\varepsilon^{\alpha\beta}u_{\beta|\alpha}=0\), porque
+        nada depende de \(x\): <strong>neste modo a correção de Sanders não contribui</strong>.</p>
+      </div>
+    </div>
+
+    <!-- E3 -->
+    <div class="ex full">
+      <div class="ex-head">
+        <span class="ex-id">E3</span>
+        <span class="ex-title">Esfera sob pressão interna, pela teoria completa</span>
+        <span class="ex-ref">ver §5, §6, §8</span>
+      </div>
+      <div class="ex-body">
+        <p class="ex-q"><b>Enunciado.</b> Casca esférica fechada de raio \(R\), espessura \(h\),
+        pressão interna \(p\). Partindo das equações gerais, obtenha \(N^{\alpha\beta}\), o
+        deslocamento radial \(w\) e mostre que o estado é de membrana <em>exato</em>.</p>
+
+        <p class="stp"><span class="n">1</span> Por simetria, \(u_\alpha=0\) e \(w=\)const. Com
+        \(b_{\alpha\beta}=-a_{\alpha\beta}/R\), a eq. (16) dá</p>
+        <div class="eq"><div class="body">$$ \gamma_{\alpha\beta}=-b_{\alpha\beta}w=\frac{a_{\alpha\beta}\,w}{R},
+        \qquad
+        \gamma^{\lambda}_{\lambda}=\frac{2w}{R} $$</div><div class="num">E3.1</div></div>
+
+        <p class="stp"><span class="n">2</span> Lei constitutiva, eq. (28):</p>
+        <div class="eq"><div class="body">$$ N^{\alpha\beta}=\frac{Eh}{1-\nu^{2}}
+        \Big[(1-\nu)\frac{a^{\alpha\beta}w}{R}+\nu\,a^{\alpha\beta}\frac{2w}{R}\Big]
+        =\frac{Eh}{1-\nu}\,\frac{w}{R}\,a^{\alpha\beta} $$</div><div class="num">E3.2</div></div>
+
+        <p class="stp"><span class="n">3</span> Equilíbrio normal, eq. (33), com \(M\equiv0\) e
+        portanto \(Q^\alpha\equiv0\). Escrevendo \(N^{\alpha\beta}=N a^{\alpha\beta}\):</p>
+        <div class="eq"><div class="body">$$ b_{\alpha\beta}N^{\alpha\beta}+p=0
+        \;\Longrightarrow\;
+        -\frac{1}{R}a_{\alpha\beta}a^{\alpha\beta}N+p=0
+        \;\Longrightarrow\;
+        -\frac{2N}{R}+p=0 $$</div><div class="num">E3.3</div></div>
+
+        <div class="ans">
+          <span class="lbl">Resposta</span>
+          <div class="eq"><div class="body">$$ N=\frac{pR}{2},\qquad
+          \sigma=\frac{N}{h}=\frac{pR}{2h},\qquad
+          w=\frac{pR^{2}(1-\nu)}{2Eh} $$</div><div class="num"></div></div>
+        </div>
+
+        <p class="chk"><b>Confira.</b> \(\sigma=pR/2h\) é a tensão de membrana do vaso esférico —
+        metade da tensão circunferencial de um cilindro de mesmo raio e espessura, que é por isso
+        que tampos esféricos são mais eficientes. E o estado é de membrana <em>exato</em>, não
+        aproximado: como \(w\) é constante e \(u_\alpha=0\), a eq. (15) dá \(\varphi_\alpha=0\) e
+        portanto \(\rho_{\alpha\beta}\equiv0\). Nenhuma flexão em lugar nenhum — enquanto não houver
+        borda, é claro.</p>
+      </div>
+    </div>
+
+    <!-- E4 -->
+    <div class="ex full">
+      <div class="ex-head">
+        <span class="ex-id">E4</span>
+        <span class="ex-title">Placa circular engastada: a teoria reduz-se a Kirchhoff</span>
+        <span class="ex-ref">ver §6, §8</span>
+      </div>
+      <div class="ex-body">
+        <p class="ex-q"><b>Enunciado.</b> Faça \(b_{\alpha\beta}=0\) nas equações gerais e resolva a
+        placa circular de raio \(a\), engastada no bordo, sob carga uniforme \(q\).</p>
+
+        <p class="stp"><span class="n">1</span> Com \(b=0\): \(\varphi_\alpha=w_{,\alpha}\),
+        \(\rho_{\alpha\beta}=-w_{|\alpha\beta}\), o termo de Sanders some (\(S=0\)) e a eq. (33)
+        tangencial desacopla completamente da normal. Restam</p>
+        <div class="eq"><div class="body">$$ N^{\alpha\beta}{}_{|\beta}+p^{\alpha}=0
+        \qquad\text{(estado plano)},\qquad
+        Q^{\alpha}{}_{|\alpha}+q=0,\quad Q^{\alpha}=M^{\alpha\beta}{}_{|\beta} $$</div><div class="num">E4.1</div></div>
+        <p>que, com a eq. (28), se fundem na equação de Lagrange:</p>
+        <div class="eq hi flexc"><div class="body">$$ D\,\nabla^{4}w=q,
+        \qquad
+        \nabla^{4}w=\frac1r\frac{\mathrm d}{\mathrm dr}\left\{r\frac{\mathrm d}{\mathrm dr}
+        \left[\frac1r\frac{\mathrm d}{\mathrm dr}\left(r\frac{\mathrm dw}{\mathrm dr}\right)\right]\right\} $$</div><div class="num">E4.2</div></div>
+
+        <p class="stp"><span class="n">2</span> Solução regular em \(r=0\) com \(w(a)=w'(a)=0\):</p>
+        <div class="eq"><div class="body">$$ w(r)=\frac{q\,(a^{2}-r^{2})^{2}}{64\,D} $$</div><div class="num">E4.3</div></div>
+
+        <p class="stp"><span class="n">3</span> Momento radial, de \(M_r=-D(w''+\nu w'/r)\):</p>
+        <div class="eq"><div class="body">$$ M_r(r)=-\frac{q}{16}\Big[(3+\nu)r^{2}-(1+\nu)a^{2}\Big] $$</div><div class="num">E4.4</div></div>
+
+        <div class="ans">
+          <span class="lbl">Resposta</span>
+          <div class="eq"><div class="body">$$ w_{\max}=w(0)=\frac{q\,a^{4}}{64\,D},\qquad
+          M_r(0)=\frac{q\,a^{2}(1+\nu)}{16},\qquad
+          M_r(a)=-\frac{q\,a^{2}}{8},\qquad
+          \sigma_{\max}=\frac{3\,q\,a^{2}}{4\,h^{2}} $$</div><div class="num"></div></div>
+        </div>
+
+        <p class="chk"><b>Confira.</b> Os três resultados são os clássicos de Kirchhoff — a teoria de
+        cascas <em>tem</em> que reduzir-se a eles quando \(b_{\alpha\beta}\to0\), e reduz. Note ainda
+        que \(|M_r(a)|=qa^{2}/8\) é maior que \(M_r(0)\) para qualquer \(\nu<1\): <strong>a seção
+        crítica de uma placa engastada é o bordo, não o centro</strong> — mesmo padrão de "flexão
+        concentrada no vínculo" que reaparece no cilindro de §10.</p>
+      </div>
+    </div>
+
+    <!-- E5 -->
+    <div class="ex full">
+      <div class="ex-head">
+        <span class="ex-id">E5</span>
+        <span class="ex-title">Quanto vale, de fato, o termo de Sanders num cilindro?</span>
+        <span class="ex-ref">ver §5.5, §8.2</span>
+      </div>
+      <div class="ex-body">
+        <p class="ex-q"><b>Enunciado.</b> Calcule \(S=b^{\lambda}_{\alpha}\varepsilon_{\lambda\beta}M^{\alpha\beta}\)
+        — o escalar que a correção de Sanders introduz na equação tangencial (33) — para uma casca
+        cilíndrica, e estime sua ordem de grandeza.</p>
+
+        <p class="stp"><span class="n">1</span> Trabalhe no referencial ortonormal principal, com
+        \(1=\)axial e \(2=\)circunferencial, orientado de modo que \(\varepsilon_{12}=+1\):</p>
+        <div class="eq"><div class="body">$$ b^{\alpha}_{\beta}=\begin{pmatrix}0&0\\[2pt]0&-1/R\end{pmatrix},
+        \qquad
+        \varepsilon_{\alpha\beta}=\begin{pmatrix}0&1\\[2pt]-1&0\end{pmatrix} $$</div><div class="num">E5.1</div></div>
+
+        <p class="stp"><span class="n">2</span> Só \(\lambda=\alpha=2\) sobrevive na soma tripla:</p>
+        <div class="eq"><div class="body">$$ S=b^{2}_{2}\,\varepsilon_{21}M^{21}
+        =\Big(-\frac1R\Big)(-1)\,M^{21} $$</div><div class="num">E5.2</div></div>
+
+        <div class="ans">
+          <span class="lbl">Resposta</span>
+          <div class="eq"><div class="body">$$ S=\frac{M^{12}}{R} $$</div><div class="num"></div></div>
+          <p>Ou seja: o <strong>momento de torção</strong> dividido pelo raio.</p>
+        </div>
+
+        <p class="chk"><b>Confira.</b> Três leituras que fecham o argumento de §5.5:</p>
+        <ul class="tick">
+          <li><strong>Some onde deve.</strong> Numa placa \(b=0\Rightarrow S=0\); numa esfera
+          \(b^{\lambda}_{\alpha}=-\delta^{\lambda}_{\alpha}/R\), então
+          \(S=-\varepsilon_{\alpha\beta}M^{\alpha\beta}/R=0\) porque \(M^{\alpha\beta}\) é simétrico
+          e \(\varepsilon_{\alpha\beta}\) antissimétrico.</li>
+          <li><strong>É a torção que o aciona.</strong> Num estado sem momento torsor, a correção
+          não altera nada — coerente com o fato de que o resíduo de Love (22) também aparecia na
+          componente \(\rho_{12}\).</li>
+          <li><strong>É pequeno.</strong> \(\tfrac12\varepsilon^{\mu\alpha}S_{|\mu}\sim M/(R\,L)\)
+          contra \(N^{\alpha\beta}{}_{|\beta}\sim N/L\); a razão é \(M/(RN)=O(h/R)\), exatamente a
+          ordem que H5 já descarta. A correção é gratuita em precisão — e é o que torna as equações
+          <em>exatamente</em> auto-equilibradas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- E6 -->
+    <div class="ex full">
+      <div class="ex-head">
+        <span class="ex-id">E6</span>
+        <span class="ex-title">Dimensionamento: um tubo de aço engastado</span>
+        <span class="ex-ref">ver §9.2, §10</span>
+      </div>
+      <div class="ex-body">
+        <p class="ex-q"><b>Enunciado.</b> Tubo de aço com \(R=500\) mm, \(h=8\) mm,
+        \(E=210\) GPa, \(\nu=0{,}3\), sob pressão interna \(p=2\) MPa, engastado numa extremidade.
+        Calcule a tensão de membrana, o comprimento da camada limite, o momento no engaste e a
+        tensão axial de flexão. Quanto erra um dimensionamento só de membrana?</p>
+
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Grandeza</th><th>Expressão</th><th class="num-col">Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Tensão circunferencial de membrana</td><td class="sym">σ<sub>θ</sub> = pR/h</td><td class="sym num-col">125 MPa</td></tr>
+              <tr><td>Dilatação radial livre</td><td class="sym">w<sub>∞</sub> = pR²/(Eh)</td><td class="sym num-col">0,298 mm</td></tr>
+              <tr><td>Comprimento da camada limite</td><td class="sym">ℓ = 0,778 √(Rh)</td><td class="sym num-col">49,2 mm</td></tr>
+              <tr><td>Alcance prático da flexão</td><td class="sym">≈ 3ℓ</td><td class="sym num-col">148 mm</td></tr>
+              <tr><td>Momento no engaste</td><td class="sym">|M<sub>x</sub>(0)| = 0,303 pRh</td><td class="sym num-col">2 421 N·mm/mm</td></tr>
+              <tr><td>Tensão axial de flexão</td><td class="sym">σ<sub>x</sub> = 6|M|/h²</td><td class="sym num-col">227 MPa</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ans">
+          <span class="lbl">Resposta</span>
+          <p>A tensão axial de flexão no engaste vale <strong>227 MPa</strong> contra
+          <strong>125 MPa</strong> de membrana — razão \(\sqrt3/\sqrt{1-\nu^{2}}=1{,}82\), como
+          previsto pela eq. (40). Um dimensionamento baseado apenas na fórmula de membrana
+          <strong>subestima a tensão em cerca de 82 %</strong> numa faixa de ~15 cm junto ao engaste.</p>
+        </div>
+
+        <p class="chk"><b>Confira.</b> Repare no que <em>não</em> mudou: a razão 1,82 independe de
+        \(h/R\), de \(p\) e do material. O que h/R controla é a <em>largura</em> da faixa afetada —
+        aqui 148 mm, ou 30 % do raio. Duplique a espessura e a faixa cresce por \(\sqrt2\), mas o
+        pico relativo continua o mesmo. É por isso que normas de vasos de pressão tratam
+        descontinuidades geométricas (tampos, flanges, mudanças de espessura) com regras próprias, e
+        não pela fórmula de membrana.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -1603,7 +1929,7 @@ ol.steps li{ margin-bottom:.6rem; }
       { stroke: "var(--ink-2)", opacity: 0 });
     g.appendChild(cross);
     var dots = cfg.series.map(function (s) {
-      var c = el("circle", { r: 4.5, "stroke-width": 2 }, { fill: "var(--surface)", stroke: s.color, opacity: 0 });
+      var c = el("circle", { r: 4.5, cx: -99, cy: -99, "stroke-width": 2 }, { fill: "var(--surface)", stroke: s.color, opacity: 0 });
       g.appendChild(c); return c;
     });
     var hit = el("rect", { x: pad.l, y: pad.t, width: pw, height: ph, fill: "transparent" }, { cursor: "crosshair" });
