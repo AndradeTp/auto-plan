@@ -1,0 +1,2285 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cascas de Koiter–Sanders em Slides</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], tags: 'none',
+    macros: { cd: ['{\\mathbin{|}}', 0], bs: ['{\\boldsymbol{#1}}', 1] }
+  },
+  svg: { fontCache: 'global', scale: 1.0 },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+<style>
+:root{
+  color-scheme: light;
+  --paper:#eceff3; --surface:#ffffff; --surface-2:#f5f8fa; --surface-3:#e6ebf0;
+  --ink:#0d1319; --ink-2:#4a5763; --ink-3:#7b8894;
+  --rule:#d3dbe3; --rule-2:#e5ebf1; --hard:#0d1319;
+  --mem:#2a78d6; --flex:#eb6834; --geo:#1baf7a;
+  --mem-tint:rgba(42,120,214,.10); --flex-tint:rgba(235,104,52,.11); --geo-tint:rgba(27,175,122,.11);
+  --grid-line:#dfe6ed;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0f1418; --surface:#171d23; --surface-2:#1c242b; --surface-3:#232c34;
+    --ink:#e9eef3; --ink-2:#a4b1bd; --ink-3:#78868f;
+    --rule:#2b343d; --rule-2:#222a32; --hard:#e9eef3;
+    --mem:#3987e5; --flex:#d95926; --geo:#199e70;
+    --mem-tint:rgba(57,135,229,.16); --flex-tint:rgba(217,89,38,.18); --geo-tint:rgba(25,158,112,.16);
+    --grid-line:#28313a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0f1418; --surface:#171d23; --surface-2:#1c242b; --surface-3:#232c34;
+  --ink:#e9eef3; --ink-2:#a4b1bd; --ink-3:#78868f;
+  --rule:#2b343d; --rule-2:#222a32; --hard:#e9eef3;
+  --mem:#3987e5; --flex:#d95926; --geo:#199e70;
+  --mem-tint:rgba(57,135,229,.16); --flex-tint:rgba(217,89,38,.18); --geo-tint:rgba(25,158,112,.16);
+  --grid-line:#28313a;
+}
+*{ box-sizing:border-box; }
+html,body{ height:100%; overflow:hidden; }
+body{ background:var(--paper); color:var(--ink);
+  font-family:"Source Serif 4", Georgia, serif; }
+.mono{ font-family:"IBM Plex Mono", ui-monospace, Menlo, monospace; }
+
+#fit{ position:fixed; inset:0; background:var(--paper); overflow:hidden; }
+#stage{ position:absolute; left:0; top:0; width:1920px; height:1080px;
+  transform-origin:0 0; background:var(--paper); }
+
+/* ---------- slide ---------- */
+.slide{ position:absolute; inset:0; padding:76px 118px 108px;
+  opacity:0; pointer-events:none; transition:opacity .16s linear;
+  display:flex; flex-direction:column; font-size:27px; line-height:1.5; }
+.slide.on{ opacity:1; pointer-events:auto; }
+@media (prefers-reduced-motion:reduce){ .slide{ transition:none; } }
+
+.eyebrow{ font-family:"IBM Plex Mono",monospace; font-size:19px; font-weight:500;
+  letter-spacing:.19em; text-transform:uppercase; color:var(--ink-3); }
+.slide h2{ font-family:"Archivo",sans-serif; font-size:54px; font-weight:600;
+  letter-spacing:-.022em; line-height:1.06; margin:14px 0 0; text-wrap:balance; }
+.slide h2.sm{ font-size:44px; }
+.slide .rule{ border-top:3px solid var(--hard); margin:0 0 4px; }
+.slide .kicker{ font-size:26px; color:var(--ink-3); margin:12px 0 0; max-width:70ch; }
+.body{ flex:1; min-height:0; margin-top:34px;
+  display:flex; flex-direction:column; justify-content:center; }
+.body.two{ display:grid; align-content:center; }
+.body.center{ display:grid; place-items:center; }
+.slide p{ margin:0 0 20px; max-width:56ch; }
+.slide p.wide{ max-width:none; }
+.slide strong{ font-weight:600; }
+.slide em{ font-style:italic; }
+
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+
+.two.a{ grid-template-columns:0.88fr 1.12fr; }
+.two.b{ grid-template-columns:1.15fr 0.85fr; }
+.stack{ display:flex; flex-direction:column; gap:6px; min-height:0; }
+.center{ display:grid; place-items:center; height:100%; }
+
+/* ---------- equações ---------- */
+.eq{ margin:22px 0; font-size:29px; }
+.eq.big{ font-size:36px; }
+.eq.box{ background:var(--surface); border-top:2px solid var(--rule);
+  border-bottom:2px solid var(--rule); padding:22px 28px; }
+.eq.box.mem{ border-left:5px solid var(--mem); }
+.eq.box.flexc{ border-left:5px solid var(--flex); }
+.eq.box.geoc{ border-left:5px solid var(--geo); }
+.eq .scroll{ overflow-x:auto; overflow-y:hidden; }
+mjx-container[display="true"]{ margin:.3em 0 !important; max-width:100%;
+  overflow-x:auto; overflow-y:hidden; }
+mjx-container{ color:currentColor; }
+
+/* ---------- listas ---------- */
+ul.tick{ list-style:none; padding:0; margin:0 0 18px; }
+ul.tick li{ position:relative; padding-left:36px; margin-bottom:16px; max-width:56ch; }
+ul.tick li::before{ content:"—"; position:absolute; left:0; color:var(--mem);
+  font-family:"IBM Plex Mono",monospace; }
+ol.steps{ padding-left:34px; margin:0; }
+ol.steps li{ margin-bottom:16px; max-width:54ch; }
+
+/* ---------- hipóteses ---------- */
+.hyps{ border-top:2px solid var(--hard); }
+.hyp{ display:grid; grid-template-columns:78px minmax(0,1fr); gap:22px;
+  padding:16px 0; border-bottom:1px solid var(--rule); }
+.hyp .id{ font-family:"IBM Plex Mono",monospace; font-size:24px; font-weight:600; color:var(--flex); }
+.hyp h4{ font-family:"Archivo",sans-serif; font-size:26px; font-weight:600; margin:0 0 4px; }
+.hyp p{ margin:0; font-size:23px; color:var(--ink-2); max-width:none; line-height:1.42; }
+
+/* ---------- callout ---------- */
+.callout{ background:var(--surface-2); border:2px solid var(--rule); padding:24px 30px; margin:8px 0 20px; }
+.callout .label{ font-family:"IBM Plex Mono",monospace; font-size:18px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--flex); display:block; margin-bottom:12px; }
+.callout p{ margin:0 0 12px; font-size:25px; max-width:none; }
+.callout p:last-child{ margin:0; }
+.callout.mem .label{ color:var(--mem); }
+.callout.geo .label{ color:var(--geo); }
+
+/* ---------- tabelas ---------- */
+.tw{ overflow:auto; border-top:2px solid var(--hard); border-bottom:1px solid var(--rule);
+  background:var(--surface); }
+table{ border-collapse:collapse; width:100%; font-size:23px; }
+th{ font-family:"IBM Plex Mono",monospace; font-size:17px; font-weight:600; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--ink-3); text-align:left; padding:14px 18px;
+  border-bottom:1px solid var(--rule); white-space:nowrap; }
+td{ padding:12px 18px; border-bottom:1px solid var(--rule-2); vertical-align:top; }
+tbody tr:last-child td{ border-bottom:none; }
+td.sym{ font-family:"IBM Plex Mono",monospace; font-size:22px; white-space:nowrap; color:var(--ink); }
+.num-col{ font-variant-numeric:tabular-nums; }
+.tw.dense th{ padding:10px 16px; }
+.tw.dense td{ padding:8px 16px; }
+
+/* ---------- figuras e gráficos ---------- */
+figure{ margin:0; display:flex; flex-direction:column; min-height:0; height:100%; }
+.figbox{ background:var(--surface); border:1px solid var(--rule); padding:18px;
+  flex:1; min-height:0; display:grid; place-items:center; }
+figure svg{ display:block; width:100%; height:auto; max-height:100%; }
+.slide figure svg{ max-height:536px; }
+figcaption{ font-family:"IBM Plex Mono",monospace; font-size:19px; line-height:1.5;
+  color:var(--ink-3); margin-top:14px; }
+figcaption b{ color:var(--ink-2); font-weight:500; }
+.chart-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 26px; }
+.chart-title{ font-family:"Archivo",sans-serif; font-weight:600; font-size:26px; }
+.chart-sub{ font-size:21px; color:var(--ink-3); }
+.legend{ display:flex; flex-wrap:wrap; gap:4px 30px; margin:10px 0 4px; }
+.legend span{ display:inline-flex; align-items:center; gap:9px;
+  font-family:"IBM Plex Mono",monospace; font-size:19px; color:var(--ink-2); }
+.legend i{ width:22px; height:4px; display:inline-block; }
+.chart-holder{ position:relative; }
+.tip{ position:absolute; pointer-events:none; opacity:0; transition:opacity .09s;
+  background:var(--surface); border:1px solid var(--rule); padding:8px 11px;
+  font-family:"IBM Plex Mono",monospace; font-size:18px; line-height:1.5; color:var(--ink);
+  white-space:nowrap; z-index:5; box-shadow:0 3px 12px rgba(0,0,0,.12); }
+
+/* ---------- capa ---------- */
+.cover{ justify-content:center; }
+.cover .eyebrow{ font-size:22px; }
+.cover h1{ font-family:"Archivo",sans-serif; font-size:108px; font-weight:700;
+  letter-spacing:-.03em; line-height:.98; margin:26px 0 0; max-width:20ch; }
+.cover h1 .thin{ font-weight:500; color:var(--ink-2); }
+.cover .deck{ font-size:32px; color:var(--ink-2); margin-top:36px; max-width:52ch; }
+.cover .meta{ display:grid; grid-template-columns:repeat(4,1fr); gap:0 56px; margin-top:56px; padding-top:26px;
+  border-top:2px solid var(--hard); font-family:"IBM Plex Mono",monospace; font-size:20px;
+  color:var(--ink-3); }
+.cover .meta b{ display:block; color:var(--ink); font-weight:500; margin-top:6px; font-size:22px; }
+
+/* ---------- roteiro ---------- */
+.toc{ display:grid; grid-template-columns:1fr 1fr; gap:0 70px; }
+.toc a{ display:grid; grid-template-columns:74px 1fr; gap:18px; align-items:baseline;
+  padding:15px 6px 15px 0; border-bottom:1px solid var(--rule); text-decoration:none; color:inherit; }
+.toc a:hover{ background:var(--mem-tint); }
+.toc .n{ font-family:"IBM Plex Mono",monospace; font-size:21px; color:var(--mem); font-weight:600; }
+.toc .t{ font-family:"Archivo",sans-serif; font-size:25px; font-weight:600; }
+.toc .d{ font-size:20px; color:var(--ink-3); grid-column:2; margin-top:2px; }
+
+/* ---------- exercícios ---------- */
+.exhead{ display:flex; align-items:baseline; gap:22px; }
+.exid{ font-family:"IBM Plex Mono",monospace; font-size:34px; font-weight:600; color:var(--mem); }
+.ans{ background:var(--surface); border-top:2px solid var(--geo); border-bottom:2px solid var(--geo);
+  padding:16px 26px 10px; margin:16px 0; }
+.ans .lbl{ font-family:"IBM Plex Mono",monospace; font-size:17px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--geo); display:block; }
+.ans .eq{ margin:8px 0 6px; }
+.ans p{ margin:8px 0; max-width:none; font-size:25px; }
+.chk{ font-size:23px; color:var(--ink-2); border-left:3px solid var(--rule); padding-left:22px; }
+.chk b{ color:var(--ink); }
+.stp{ margin:16px 0 2px; font-size:25px; }
+.stp .n{ display:inline-grid; place-items:center; width:30px; height:30px; border:1px solid var(--rule);
+  font-family:"IBM Plex Mono",monospace; font-size:17px; color:var(--ink-2); margin-right:14px;
+  vertical-align:-2px; }
+
+/* ---------- chrome ---------- */
+#bar{ position:absolute; left:0; right:0; bottom:0; height:64px; display:flex; align-items:center;
+  gap:26px; padding:0 118px; font-family:"IBM Plex Mono",monospace; font-size:18px;
+  color:var(--ink-3); border-top:1px solid var(--rule); background:var(--paper); }
+#bar .sec{ color:var(--ink-2); }
+#bar .spacer{ flex:1; }
+#bar .idx{ font-variant-numeric:tabular-nums; }
+#prog{ position:absolute; left:0; bottom:0; height:4px; background:var(--mem); width:0;
+  transition:width .16s linear; }
+#deckname{ position:absolute; top:0; right:118px; font-family:"IBM Plex Mono",monospace;
+  font-size:17px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3);
+  padding-top:26px; }
+
+/* ---------- overview ---------- */
+#ov{ position:fixed; inset:0; background:var(--paper); z-index:60; display:none;
+  padding:48px 60px; overflow:auto; }
+#ov.on{ display:block; }
+#ov h3{ font-family:"Archivo",sans-serif; font-size:22px; margin:0 0 18px; }
+#ov .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:8px 18px; }
+#ov button{ text-align:left; background:var(--surface); border:1px solid var(--rule);
+  padding:9px 12px; cursor:pointer; font:inherit; font-size:14px; color:var(--ink);
+  display:grid; grid-template-columns:34px 1fr; gap:10px; align-items:baseline; }
+#ov button:hover{ border-color:var(--mem); }
+#ov button .n{ font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--mem); }
+#ov button.cur{ border-color:var(--mem); background:var(--mem-tint); }
+#help{ position:fixed; left:14px; top:12px; z-index:70; transition:opacity .4s; font-family:"IBM Plex Mono",monospace;
+  font-size:12px; color:var(--ink-3); background:var(--paper); padding:4px 8px;
+  border:1px solid var(--rule); }
+button:focus-visible, a:focus-visible{ outline:3px solid var(--mem); outline-offset:2px; }
+</style>
+
+<div id="fit"><div id="stage">
+
+<!-- 1 CAPA -->
+<section class="slide cover" data-sec="Abertura" data-t="Capa">
+  <span class="eyebrow">Aula · Mecânica das estruturas · Cascas finas</span>
+  <h1>Teoria de cascas de <span class="thin">Koiter–Sanders</span></h1>
+  <p class="deck">Da geometria da superfície média às equações de equilíbrio, em notação
+  tensorial — e por que a pequena correção de Sanders transforma a teoria de Love na
+  <em>melhor primeira aproximação</em> possível.</p>
+  <div class="meta">
+    <div>Duração<b>≈ 100 min</b></div>
+    <div>Pré-requisitos<b>Elasticidade linear · cálculo tensorial</b></div>
+    <div>Fontes<b>Sanders 1959 · Koiter 1960 · Budiansky–Sanders 1963</b></div>
+    <div>Convenção<b>a₃ exterior · b<sub>αβ</sub> = −a₃,<sub>α</sub>·a<sub>β</sub></b></div>
+  </div>
+</section>
+
+<!-- 2 ROTEIRO -->
+<section class="slide" data-sec="Abertura" data-t="Roteiro">
+  <div class="rule"></div><span class="eyebrow">Roteiro</span>
+  <h2>Onze passos, do desenho à conta</h2>
+  <div class="body">
+    <div class="toc">
+      <a href="#" data-go="2"><span class="n">§ 1</span><span class="t">Notação tensorial</span><span class="d">O dicionário mínimo</span></a>
+      <a href="#" data-go="7"><span class="n">§ 2</span><span class="t">Superfície média</span><span class="d">a<sub>αβ</sub> e b<sub>αβ</sub> — tudo que a casca sabe da sua forma</span></a>
+      <a href="#" data-go="12"><span class="n">§ 3</span><span class="t">Casca 3D e shifter</span><span class="d">Onde h/R entra</span></a>
+      <a href="#" data-go="14"><span class="n">§ 4</span><span class="t">Hipóteses</span><span class="d">Seis afirmações e seu preço</span></a>
+      <a href="#" data-go="17"><span class="n">§ 5</span><span class="t">Cinemática</span><span class="d">γ, φ, ρ — e a correção de Sanders</span></a>
+      <a href="#" data-go="24"><span class="n">§ 6</span><span class="t">Esforços internos</span><span class="d">N, M, Q e a lei constitutiva</span></a>
+      <a href="#" data-go="28"><span class="n">§ 7</span><span class="t">Energia</span><span class="d">Duas formas quadráticas</span></a>
+      <a href="#" data-go="30"><span class="n">§ 8</span><span class="t">Equilíbrio</span><span class="d">Obtido por δΠ = 0, não postulado</span></a>
+      <a href="#" data-go="35"><span class="n">§ 9</span><span class="t">Consequências</span><span class="d">O que se ganha, o que se perde</span></a>
+      <a href="#" data-go="40"><span class="n">§ 10</span><span class="t">Exemplo fechado</span><span class="d">Cilindro engastado sob pressão</span></a>
+      <a href="#" data-go="43"><span class="n">§ 11</span><span class="t">Exercícios resolvidos</span><span class="d">Seis problemas, da geometria ao dimensionamento</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-sec="§1 Notação" data-t="Por que notação tensorial">
+  <div class="rule"></div><span class="eyebrow">§ 1 · Notação tensorial</span>
+  <h2>Por que não dá para usar coordenadas cartesianas</h2>
+  <div class="body two a">
+    <div>
+      <p>A superfície média de uma casca não tem, em geral, coordenadas cartesianas.
+      Usamos duas coordenadas curvilíneas quaisquer \(\theta^1,\theta^2\) — meridiano e
+      paralelo numa casca de revolução, por exemplo.</p>
+      <p>A notação tensorial existe para escrever equações que
+      <strong>não dependem da escolha dessas coordenadas</strong>.</p>
+      <p>O preço: a base local <em>muda de ponto para ponto</em>. É daí que vêm os
+      símbolos de Christoffel e a derivada covariante.</p>
+    </div>
+    <div class="callout mem">
+      <span class="label">O que você precisa levar</span>
+      <ul class="tick" style="margin:0">
+        <li>Índices <strong>gregos</strong> α, β, λ, μ = 1, 2 (superfície);
+        <strong>latinos</strong> i, j = 1, 2, 3 (espaço).</li>
+        <li>Índice repetido em cima e embaixo está <strong>somado</strong>.</li>
+        <li><strong>Vírgula</strong> = derivada parcial. <strong>Barra</strong> = derivada covariante.</li>
+        <li>A métrica sobe e desce índices e comuta com a derivada covariante.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-sec="§1 Notação" data-t="Índices e soma">
+  <div class="rule"></div><span class="eyebrow">§ 1.1 · Índices e a convenção de soma</span>
+  <h2>Um índice repetido, uma vez em cima e uma embaixo, está somado</h2>
+  <div class="body">
+    <div class="eq big box mem"><div class="scroll">$$ v^{\alpha}a_\alpha \;\equiv\; \sum_{\alpha=1}^{2}v^{\alpha}a_\alpha \;=\; v^1a_1+v^2a_2 $$</div></div>
+    <div class="two" style="margin-top:36px">
+      <div>
+        <p><strong>Por que em cima e embaixo?</strong> Um índice em cima (contravariante) muda de
+        um jeito sob troca de coordenadas; um índice embaixo (covariante), do jeito inverso.</p>
+        <p>A soma dos dois cancela a dependência — por isso <em>só</em> se soma índice repetido em
+        níveis opostos.</p>
+      </div>
+      <div>
+        <p>Um índice <strong>livre</strong> (que aparece uma vez só) tem de aparecer nos dois lados
+        da equação, no mesmo nível. É a checagem mais barata de todas: se os índices livres não
+        casam, a equação está errada antes de qualquer conta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-sec="§1 Notação" data-t="Bases e métrica">
+  <div class="rule"></div><span class="eyebrow">§ 1.2 · As duas bases e a métrica</span>
+  <h2>A métrica é a máquina de subir e descer índices</h2>
+  <div class="body">
+    <p class="wide">Base <strong>covariante</strong>, tangente às linhas coordenadas:
+    \(a_\alpha=\partial\mathbf r/\partial\theta^{\alpha}\). Base <strong>contravariante</strong>
+    (dual): \(a^{\alpha}\!\cdot a_\beta=\delta^{\alpha}_{\beta}\).</p>
+    <div class="eq big box"><div class="scroll">$$ a_{\alpha\beta}=a_\alpha\!\cdot a_\beta,\qquad
+    a^{\alpha\beta}=(a_{\alpha\beta})^{-1},\qquad a=\det(a_{\alpha\beta}),\qquad
+    \mathrm dA=\sqrt a\;\mathrm d\theta^{1}\mathrm d\theta^{2} $$</div></div>
+    <div class="two" style="margin-top:30px">
+      <div class="eq"><div class="scroll">$$ v^{\alpha}=a^{\alpha\beta}v_\beta \qquad\qquad v_\alpha=a_{\alpha\beta}v^{\beta} $$</div></div>
+      <p>E um fato que usaremos o tempo todo sem avisar:
+      \(a_{\alpha\beta|\lambda}=0\). Subir e descer índices <strong>comuta</strong> com a
+      derivada covariante.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-sec="§1 Notação" data-t="Derivada covariante">
+  <div class="rule"></div><span class="eyebrow">§ 1.3 · Derivada covariante</span>
+  <h2>Derivar as componentes não é derivar o vetor</h2>
+  <div class="body">
+    <p class="wide">Porque <strong>a base também varia</strong>. Os símbolos de Christoffel medem
+    exatamente essa variação:</p>
+    <div class="eq big box flexc"><div class="scroll">$$ \Gamma^{\lambda}_{\alpha\beta}=a^{\lambda}\!\cdot a_{\alpha,\beta}
+    \qquad\Longrightarrow\qquad
+    v_{\alpha|\beta}=v_{\alpha,\beta}-\Gamma^{\lambda}_{\alpha\beta}v_\lambda $$</div></div>
+    <p class="wide" style="margin-top:26px">Para um tensor de segunda ordem, um termo de Christoffel
+    <em>por índice</em>:</p>
+    <div class="eq"><div class="scroll">$$ T_{\alpha\beta|\lambda}=T_{\alpha\beta,\lambda}
+    -\Gamma^{\mu}_{\alpha\lambda}T_{\mu\beta}-\Gamma^{\mu}_{\beta\lambda}T_{\alpha\mu} $$</div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-sec="§1 Notação" data-t="Permutação e símbolos">
+  <div class="rule"></div><span class="eyebrow">§ 1.4–1.5 · Permutação e tabela de símbolos</span>
+  <h2 class="sm">O tensor que mede rotações no plano tangente</h2>
+  <div class="body two b">
+    <div>
+      <div class="eq box"><div class="scroll">$$ \varepsilon_{\alpha\beta}=\sqrt a\,e_{\alpha\beta},\qquad
+      \varepsilon^{\alpha\beta}=\frac{e^{\alpha\beta}}{\sqrt a},\qquad e_{12}=-e_{21}=1 $$</div></div>
+      <ul class="tick" style="margin-top:24px">
+        <li>\(\varepsilon^{\alpha\beta}\varepsilon_{\alpha\beta}=2\)</li>
+        <li>\(a_\alpha\times a_\beta=\varepsilon_{\alpha\beta}\,a_3\)</li>
+        <li>\(a_3\times a_\alpha=\varepsilon_{\alpha\beta}\,a^{\beta}\)</li>
+        <li>\(\varepsilon_{\alpha\beta|\lambda}=0\)</li>
+      </ul>
+      <p style="font-size:24px;color:var(--ink-3)">É com ele que definiremos a rotação em torno da
+      normal, ω — o grau de liberdade que Love perdeu de vista.</p>
+    </div>
+    <div class="tw dense" style="font-size:20px">
+      <table>
+        <thead><tr><th>Símbolo</th><th>Significado</th></tr></thead>
+        <tbody>
+          <tr><td class="sym">θ¹, θ², ζ</td><td>Coordenadas na superfície e na espessura</td></tr>
+          <tr><td class="sym">a<sub>α</sub>, a₃</td><td>Base tangente; normal unitária exterior</td></tr>
+          <tr><td class="sym">a<sub>αβ</sub></td><td>1ª forma — comprimentos</td></tr>
+          <tr><td class="sym">b<sub>αβ</sub></td><td>2ª forma — curvatura</td></tr>
+          <tr><td class="sym">c<sub>αβ</sub></td><td>3ª forma — b<sup>λ</sup><sub>α</sub>b<sub>λβ</sub></td></tr>
+          <tr><td class="sym">u<sub>α</sub>, w</td><td>Deslocamento tangencial e normal</td></tr>
+          <tr><td class="sym">φ<sub>α</sub></td><td>Rotação da normal</td></tr>
+          <tr><td class="sym">ω</td><td>Rotação em torno da normal</td></tr>
+          <tr><td class="sym">γ<sub>αβ</sub></td><td>Deformação de membrana [—]</td></tr>
+          <tr><td class="sym">ρ<sub>αβ</sub></td><td>Mudança de curvatura [1/m]</td></tr>
+          <tr><td class="sym">N<sup>αβ</sup>, M<sup>αβ</sup></td><td>Esforço [N/m] e momento [N]</td></tr>
+          <tr><td class="sym">Q<sup>α</sup></td><td>Cortante [N/m] — <em>reativo</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-sec="§2 Superfície" data-t="A superfície média">
+  <div class="rule"></div><span class="eyebrow">§ 2.1 · Parametrização</span>
+  <h2>A superfície média e sua base local</h2>
+  <div class="body two b">
+    <figure>
+      <div class="figbox">
+        <svg id="d-surface" viewBox="0 0 700 400" role="img"
+             aria-label="Superfície média parametrizada por duas coordenadas curvilíneas, com o vetor posição, a base covariante tangente e a normal unitária num ponto P."></svg>
+      </div>
+    </figure>
+    <div>
+      <div class="eq box"><div class="scroll">$$ a_\alpha=\mathbf r_{,\alpha},\qquad
+      a_3=\frac{a_1\times a_2}{\sqrt a} $$</div></div>
+      <p style="margin-top:26px">As linhas coordenadas θ¹ = const e θ² = const cobrem a superfície.
+      Em cada ponto P os tangentes a₁, a₂ geram o plano tangente e a₃ completa a base.</p>
+      <p><strong>Toda a teoria de cascas é escrita nessa base</strong> — que muda de ponto para
+      ponto. Daí a necessidade da derivada covariante.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-sec="§2 Superfície" data-t="1ª e 2ª formas">
+  <div class="rule"></div><span class="eyebrow">§ 2.2 · Primeira e segunda formas fundamentais</span>
+  <h2>Comprimento e curvatura, em dois tensores</h2>
+  <div class="body">
+    <p class="wide">A <strong>primeira forma</strong> \(a_{\alpha\beta}\mathrm d\theta^{\alpha}\mathrm d\theta^{\beta}\)
+    é a métrica intrínseca — o que uma formiga andando sobre a casca conseguiria medir.
+    A <strong>segunda forma</strong> mede como a normal gira:</p>
+    <div class="eq big box mem"><div class="scroll">$$ b_{\alpha\beta}=-\,a_{3,\alpha}\!\cdot a_\beta\;=\;a_3\!\cdot a_{\alpha,\beta},
+    \qquad c_{\alpha\beta}=b^{\lambda}_{\alpha}b_{\lambda\beta} $$</div></div>
+    <div class="two" style="margin-top:30px">
+      <p>As duas identidades são equivalentes: derive \(a_3\!\cdot a_\beta=0\) e obtenha
+      \(a_{3,\alpha}\!\cdot a_\beta+a_3\!\cdot a_{\beta,\alpha}=0\). Ambos os tensores são
+      simétricos.</p>
+      <div class="callout" style="margin:0">
+        <span class="label">Cuidado com o sinal</span>
+        <p>Com a₃ <strong>exterior</strong>, esta convenção dá b<sub>αβ</sub> = −a<sub>αβ</sub>/R
+        numa esfera de raio R. Metade dos livros usa o sinal oposto — sempre calibre num caso
+        conhecido antes de comparar fórmulas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-sec="§2 Superfície" data-t="Gauss e Weingarten">
+  <div class="rule"></div><span class="eyebrow">§ 2.3 · Como a base varia</span>
+  <h2>Gauss e Weingarten: as duas fórmulas de trabalho</h2>
+  <div class="body">
+    <div class="eq big box"><div class="scroll">$$ \underbrace{a_{\alpha|\beta}=b_{\alpha\beta}\,a_3}_{\textstyle\text{Gauss}}
+    \qquad\qquad\qquad
+    \underbrace{a_{3,\alpha}=-\,b^{\beta}_{\alpha}\,a_\beta}_{\textstyle\text{Weingarten}} $$</div></div>
+    <p class="wide" style="margin-top:34px">Em forma expandida, a de Gauss é
+    \(a_{\alpha,\beta}=\Gamma^{\lambda}_{\alpha\beta}a_\lambda+b_{\alpha\beta}a_3\):
+    a derivada do vetor de base <strong>sai do plano tangente exatamente na medida da
+    curvatura</strong>.</p>
+    <p class="wide">Todo cálculo desta aula — a deformação de membrana, a rotação da normal, a
+    mudança de curvatura — é uma aplicação dessas duas linhas.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-sec="§2 Superfície" data-t="Compatibilidade e Gauss">
+  <div class="rule"></div><span class="eyebrow">§ 2.4 · Condições de compatibilidade</span>
+  <h2>Não se pode escolher a<sub>αβ</sub> e b<sub>αβ</sub> independentemente</h2>
+  <div class="body">
+    <div class="eq big box geoc"><div class="scroll">$$ \underbrace{b_{\alpha\beta|\lambda}=b_{\alpha\lambda|\beta}}_{\textstyle\text{Codazzi–Mainardi}}
+    \qquad\qquad
+    \underbrace{K=\det(b^{\alpha}_{\beta})=\frac{\det(b_{\alpha\beta})}{a}}_{\textstyle\text{Gauss}} $$</div></div>
+    <div class="two" style="margin-top:34px">
+      <div>
+        <p>O <em>Theorema Egregium</em>: \(K\) — o produto das curvaturas principais — é determinado
+        <strong>apenas</strong> por \(a_{\alpha\beta}\).</p>
+        <p style="font-size:24px;color:var(--ink-3)">Curvatura média:
+        \(H=-\tfrac12 b^{\alpha}_{\alpha}\); curvaturas principais são os autovalores de
+        \(-b^{\alpha}_{\beta}\).</p>
+      </div>
+      <div class="callout geo" style="margin:0">
+        <span class="label">A consequência estrutural</span>
+        <p>Uma casca <strong>não pode mudar sua curvatura de Gauss sem estirar</strong> a superfície
+        média. É por isso que uma calota esférica é rígida e uma folha cilíndrica se amassa
+        facilmente. Voltamos a isso em §9.4.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-sec="§2 Superfície" data-t="Calibrar o sinal">
+  <div class="rule"></div><span class="eyebrow">§ 2.5 · Três casos para calibrar</span>
+  <h2>Antes de confiar em qualquer fórmula, teste-a aqui</h2>
+  <div class="body">
+    <div class="tw">
+      <table>
+        <thead><tr><th>Superfície</th><th>Coordenadas</th><th>a<sub>αβ</sub></th><th>b<sub>αβ</sub></th><th class="num-col">K</th><th class="num-col">κ₁, κ₂</th></tr></thead>
+        <tbody>
+          <tr><td>Plano</td><td class="sym">x, y</td><td class="sym">diag(1, 1)</td><td class="sym">0</td><td class="sym num-col">0</td><td class="sym num-col">0, 0</td></tr>
+          <tr><td>Cilindro (raio R)</td><td class="sym">x, θ</td><td class="sym">diag(1, R²)</td><td class="sym">diag(0, −R)</td><td class="sym num-col">0</td><td class="sym num-col">0, 1/R</td></tr>
+          <tr><td>Esfera (raio R)</td><td class="sym">θ, φ</td><td class="sym">diag(R², R²sin²θ)</td><td class="sym">−a<sub>αβ</sub>/R</td><td class="sym num-col">1/R²</td><td class="sym num-col">1/R, 1/R</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two" style="margin-top:34px">
+      <p>Confira o cilindro: \(a_2=(0,-R\sin\theta,R\cos\theta)\), logo \(a_{2,2}=-R\,a_3\) e
+      \(b_{22}=-R\). Em componentes mistas \(b^2_2=-1/R\), e \(\kappa_2=+1/R\).</p>
+      <p><strong>Cilindro e plano têm o mesmo K.</strong> São isométricos — e é exatamente por isso
+      que se enrola uma folha de papel num cilindro sem esticá-la.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-sec="§3 Casca 3D" data-t="Seção pela espessura">
+  <div class="rule"></div><span class="eyebrow">§ 3 · Do corpo 3D à superfície</span>
+  <h2>A casca é a superfície média varrida pelas normais</h2>
+  <div class="body">
+    <figure style="height:auto">
+      <div class="figbox" style="flex:none">
+        <svg id="d-thickfig" viewBox="0 0 700 208" role="img"
+             aria-label="Seção transversal de uma casca mostrando a superfície média, as faces a mais e menos meia espessura, as fibras normais e a coordenada zeta."></svg>
+      </div>
+    </figure>
+    <div class="eq big box mem" style="margin-top:26px"><div class="scroll">$$ \mathbf R(\theta^1,\theta^2,\zeta)=\mathbf r(\theta^1,\theta^2)+\zeta\,a_3(\theta^1,\theta^2),
+    \qquad \zeta\in[-h/2,\;h/2] $$</div></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-sec="§3 Casca 3D" data-t="O shifter">
+  <div class="rule"></div><span class="eyebrow">§ 3 · O operador shifter</span>
+  <h2>Onde h/R entra pela primeira vez</h2>
+  <div class="body">
+    <p class="wide">Derivando (10) com Weingarten, a base 3D em cada camada ζ é a base da superfície
+    média <em>distorcida</em> por um operador linear:</p>
+    <div class="eq big box"><div class="scroll">$$ \mathbf g_\alpha=\mu^{\lambda}_{\alpha}a_\lambda,\qquad
+    \boxed{\;\mu^{\lambda}_{\alpha}=\delta^{\lambda}_{\alpha}-\zeta\,b^{\lambda}_{\alpha}\;},\qquad
+    \frac{\sqrt g}{\sqrt a}=\det(\mu)=1+2\zeta H+\zeta^{2}K $$</div></div>
+    <div class="two" style="margin-top:32px">
+      <p>Numa esfera de raio R, \(\det\mu=(1+\zeta/R)^{2}\) — exatamente a razão entre a área de
+      uma camada externa e a área média.</p>
+      <div class="callout" style="margin:0">
+        <span class="label">O teto de precisão da teoria</span>
+        <p>Todo o erro de uma teoria de <em>primeira aproximação</em> está concentrado em aproximar
+        <strong>μ ≈ δ</strong>. Isso introduz um erro relativo O(h/R) — e nada que se acrescente
+        depois pode ser mais preciso do que isso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-sec="§4 Hipóteses" data-t="As seis hipóteses">
+  <div class="rule"></div><span class="eyebrow">§ 4 · As hipóteses</span>
+  <h2>Seis afirmações. Cada equação adiante é consequência de alguma delas</h2>
+  <div class="body">
+    <div class="hyps">
+      <div class="hyp"><span class="id">H1</span><div><h4>Casca fina</h4>
+        <p>h/R<sub>mín</sub> ≪ 1 <em>e</em> h/L ≪ 1. As duas são independentes: uma casca fina pode
+        violar a segunda perto de uma borda ou de uma carga concentrada.</p></div></div>
+      <div class="hyp"><span class="id">H2</span><div><h4>Kirchhoff: a normal permanece reta e normal</h4>
+        <p>Consequência direta: <strong>γ<sub>α3</sub> = 0</strong>, cisalhamento transversal nulo.</p></div></div>
+      <div class="hyp"><span class="id">H3</span><div><h4>Normal inextensível</h4>
+        <p><strong>ε₃₃ = 0</strong>. A espessura é preservada. Hipótese <em>cinemática</em>.</p></div></div>
+      <div class="hyp"><span class="id">H4</span><div><h4>Estado plano de tensão</h4>
+        <p><strong>σ³³ ≈ 0</strong>: é da ordem da pressão aplicada, enquanto σ<sup>αβ</sup> é da
+        ordem de pR/h. Hipótese <em>estática</em>.</p></div></div>
+      <div class="hyp"><span class="id">H5</span><div><h4>Primeira aproximação: μ ≈ δ</h4>
+        <p>Despreza-se ζb frente a 1 na integração pela espessura. É o que desacopla membrana e flexão.</p></div></div>
+      <div class="hyp"><span class="id">H6</span><div><h4>Linearidade</h4>
+        <p>Deslocamentos e rotações pequenos; equações referidas à configuração indeformada.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-sec="§4 Hipóteses" data-t="A inconsistência H3/H4">
+  <div class="rule"></div><span class="eyebrow">§ 4 · A inconsistência que todo mundo aceita</span>
+  <h2>H3 e H4 se contradizem — e está tudo bem</h2>
+  <div class="body">
+    <div class="two">
+      <div>
+        <div class="eq box flexc"><div class="scroll">$$ \varepsilon_{33}=0 \;\Rightarrow\; \sigma^{33}=\nu(\sigma^{11}+\sigma^{22})\neq0 $$</div></div>
+        <div class="eq box mem" style="margin-top:22px"><div class="scroll">$$ \sigma^{33}=0 \;\Rightarrow\; \varepsilon_{33}=-\frac{\nu}{1-\nu}(\varepsilon_{11}+\varepsilon_{22})\neq0 $$</div></div>
+      </div>
+      <div>
+        <p>A resolução padrão — e correta em primeira aproximação — é usar
+        <strong>H3 na cinemática e H4 na lei constitutiva</strong>, adotando o módulo de estado
+        plano de tensão \(E/(1-\nu^{2})\) em vez de \(E\).</p>
+        <p>A variação de espessura é recuperada <em>a posteriori</em> por Poisson, se interessar.</p>
+        <p><strong>O erro cometido é O(h/R)</strong> — da mesma ordem do já admitido em H5. Insistir
+        em consertar essa inconsistência seria gastar precisão que a teoria não tem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-sec="§4 Hipóteses" data-t="Kirchhoff × Mindlin">
+  <div class="rule"></div><span class="eyebrow">§ 4 · A diferença que H2 faz</span>
+  <h2 class="sm">Nos dois modelos a fibra fica reta. Só num deles fica normal</h2>
+  <div class="body">
+    <figure style="height:auto">
+      <div class="figbox" style="flex:none">
+        <svg id="d-kl" viewBox="0 0 700 250" role="img"
+             aria-label="Comparação entre a cinemática de Kirchhoff-Love, com a fibra perpendicular à superfície média deformada, e a de Reissner-Mindlin, com um ângulo adicional de cisalhamento transversal."></svg>
+      </div>
+    </figure>
+    <p class="wide" style="margin-top:26px">Em Kirchhoff–Love a rotação φ fica <strong>amarrada à
+    inclinação da superfície média</strong> e o cisalhamento transversal desaparece como grau de
+    liberdade: de 5 campos independentes restam 3 (u₁, u₂, w). É a fonte do enrijecimento espúrio
+    de §9.1.</p>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-sec="§5 Cinemática" data-t="Campo de deslocamento">
+  <div class="rule"></div><span class="eyebrow">§ 5.1 · Campo de deslocamento</span>
+  <h2>O cálculo central da teoria</h2>
+  <div class="body">
+    <p class="wide">Decomponha o deslocamento na base local e derive com Gauss e Weingarten:</p>
+    <div class="eq box"><div class="scroll">$$ \mathbf u=u^{\alpha}a_\alpha+w\,a_3 $$</div></div>
+    <div class="eq big box mem" style="margin-top:24px"><div class="scroll">$$ \mathbf u_{,\alpha}
+    =\underbrace{\big(u^{\lambda}{}_{|\alpha}-w\,b^{\lambda}_{\alpha}\big)}_{\textstyle\text{tangencial}}a_\lambda
+    +\underbrace{\big(w_{,\alpha}+b^{\lambda}_{\alpha}u_\lambda\big)}_{\textstyle\text{normal}}a_3 $$</div></div>
+    <div class="two" style="margin-top:32px">
+      <div>
+        <p>A parte normal é o quanto a superfície deformada se inclina. Chamamos de
+        <strong>rotação da normal</strong>:</p>
+        <div class="eq box flexc" style="margin:0"><div class="scroll">$$ \varphi_\alpha=w_{|\alpha}+b^{\lambda}_{\alpha}u_\lambda $$</div></div>
+      </div>
+      <p>Numa placa (b = 0) isso é \(\varphi_\alpha=w_{,\alpha}\), a inclinação clássica. O termo
+      \(b^{\lambda}_{\alpha}u_\lambda\) é a assinatura da casca: <strong>deslocamento tangencial
+      sobre superfície curva já produz rotação</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-sec="§5 Cinemática" data-t="Deformação de membrana">
+  <div class="rule"></div><span class="eyebrow">§ 5.2 · Deformação de membrana</span>
+  <h2>Simetrize a parte tangencial e pronto</h2>
+  <div class="body">
+    <div class="eq big box mem"><div class="scroll">$$ \gamma_{\alpha\beta}=\tfrac12\big(u_{\alpha|\beta}+u_{\beta|\alpha}\big)-b_{\alpha\beta}\,w $$</div></div>
+    <div class="two" style="margin-top:36px">
+      <div>
+        <p><strong>Teste na esfera.</strong> Com \(b_{\alpha\beta}=-a_{\alpha\beta}/R\) e
+        deslocamento puramente radial \(w\):</p>
+        <div class="eq" style="margin:10px 0"><div class="scroll">$$ \gamma_{\alpha\beta}=\frac{a_{\alpha\beta}\,w}{R} $$</div></div>
+        <p>deformação circunferencial \(w/R\) em qualquer direção — como deve ser.</p>
+      </div>
+      <div class="callout mem" style="margin:0">
+        <span class="label">O acoplamento geométrico</span>
+        <p>O termo <strong>−b<sub>αβ</sub>w</strong> é o acoplamento membrana–flexão
+        <em>geométrico</em>: numa casca curva, empurrar para fora <strong>estica</strong>.</p>
+        <p>Numa placa, não. É a diferença que faz uma casca ser muito mais rígida que uma placa de
+        mesma espessura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-sec="§5 Cinemática" data-t="Deformação na espessura">
+  <div class="rule"></div><span class="eyebrow">§ 5.3 · Deformação através da espessura</span>
+  <h2>H2 e H3 forçam a deformação a ser linear em ζ</h2>
+  <div class="body">
+    <div class="eq box"><div class="scroll">$$ U_\alpha(\theta,\zeta)=u_\alpha-\zeta\,\varphi_\alpha,\qquad U_3=w $$</div></div>
+    <div class="eq big box flexc" style="margin-top:24px"><div class="scroll">$$ \epsilon_{\alpha\beta}(\zeta)=\gamma_{\alpha\beta}+\zeta\,\rho_{\alpha\beta}+O(\zeta^{2}),
+    \qquad
+    \rho^{\text{Love}}_{\alpha\beta}=-\tfrac12\big(\varphi_{\alpha|\beta}+\varphi_{\beta|\alpha}\big) $$</div></div>
+    <p class="wide" style="margin-top:30px">Expandindo com (15) e usando Codazzi para simetrizar o
+    termo em \(b_{|\;}\):</p>
+    <div class="eq"><div class="scroll">$$ \rho^{\text{Love}}_{\alpha\beta}=-\,w_{|\alpha\beta}
+    -\,b^{\lambda}_{\alpha|\beta}u_\lambda
+    -\tfrac12\big(b^{\lambda}_{\alpha}u_{\lambda|\beta}+b^{\lambda}_{\beta}u_{\lambda|\alpha}\big) $$</div></div>
+    <p class="wide" style="font-size:24px;color:var(--ink-3)">Na placa, \(\rho_{\alpha\beta}=-w_{|\alpha\beta}\):
+    a curvatura clássica de Kirchhoff.</p>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-sec="§5 Cinemática" data-t="Teste de corpo rígido">
+  <div class="rule"></div><span class="eyebrow">§ 5.4 · O teste de corpo rígido</span>
+  <h2>Um bom medidor de deformação tem de anular-se num movimento rígido</h2>
+  <div class="body">
+    <div class="two a">
+      <div>
+        <p style="font-size:25px">Para \(\mathbf u=\mathbf c+\bs\theta\times\mathbf R\), a parte
+        normal de (14) dá \(\varphi_\alpha=-\varepsilon_{\alpha\lambda}\theta^{\lambda}\).</p>
+        <p style="font-size:25px">Como \(\bs\theta\) é constante <em>no espaço</em>, suas componentes
+        na base móvel não são: \(\theta^{\lambda}{}_{|\alpha}=\theta^{3}b^{\lambda}_{\alpha}\).</p>
+      </div>
+      <div>
+        <div class="eq box flexc" style="margin:0"><div class="scroll">$$ \rho^{\text{Love}}_{\alpha\beta}\Big|_{\text{rígido}}
+        =\tfrac12\theta^{3}\big(\varepsilon_{\alpha\lambda}b^{\lambda}_{\beta}+\varepsilon_{\beta\lambda}b^{\lambda}_{\alpha}\big)\;\neq\;0 $$</div></div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:30px">
+      <span class="label">O que isso quer dizer</span>
+      <p><strong>Girar a casca em torno de sua própria normal produz "flexão" fictícia na medida de
+      Love.</strong> No referencial principal, com \(b=\mathrm{diag}(-\kappa_1,-\kappa_2)\), sobra
+      apenas \(\rho^{\text{Love}}_{12}=\tfrac12\theta^{3}(\kappa_1-\kappa_2)\).</p>
+      <p>O erro é <strong>proporcional à diferença das curvaturas principais</strong>: zero na placa
+      e na esfera — por isso ninguém tropeçava nele — e máximo no cilindro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-sec="§5 Cinemática" data-t="O defeito, em imagem">
+  <div class="rule"></div><span class="eyebrow">§ 5.4 · O defeito que Sanders corrigiu</span>
+  <h2 class="sm">A casca não se moveu — mas a base girou</h2>
+  <div class="body">
+    <figure style="height:auto">
+      <div class="figbox" style="flex:none"><svg viewBox="0 0 700 268" role="img"
+             aria-label="Num cilindro, uma rotação infinitesimal de corpo rígido em torno da normal gira as direções principais de curvatura, e por isso a medida de flexão de Love registra torção espúria proporcional à diferença entre as curvaturas principais; o termo de Sanders cancela exatamente esse resíduo.">
+          <g class="mono" font-size="11.5" fill="currentColor">
+            <text x="16" y="20" font-weight="600" font-size="12">ROTAÇÃO ω EM TORNO DA NORMAL — CASCA CILÍNDRICA</text>
+          </g>
+          <!-- cilindro patch esquerdo -->
+          <g transform="translate(20,44)">
+            <g stroke="currentColor" fill="none" stroke-width="1.2" opacity="0.5">
+              <path d="M 30 40 C 70 20 130 20 170 40 L 170 150 C 130 170 70 170 30 150 Z"/>
+              <path d="M 30 40 C 70 60 130 60 170 40" opacity="0.45"/>
+              <path d="M 30 76 C 70 96 130 96 170 76" opacity="0.28"/>
+              <path d="M 30 113 C 70 133 130 133 170 113" opacity="0.28"/>
+            </g>
+            <!-- direcoes principais antes -->
+            <g stroke="#2a78d6" stroke-width="2.2" fill="none">
+              <line x1="100" y1="95" x2="100" y2="61" marker-end="url(#ar2)"/>
+            </g>
+            <g stroke="#eb6834" stroke-width="2.2" fill="none">
+              <line x1="100" y1="95" x2="152" y2="95" marker-end="url(#ar3)"/>
+            </g>
+            <circle cx="100" cy="95" r="3" fill="currentColor"/>
+            <text x="108" y="66" class="mono" font-size="11" fill="#2a78d6">κ₁ = 0</text>
+            <text x="112" y="112" class="mono" font-size="11" fill="#eb6834">κ₂ = 1/R</text>
+            <text x="10" y="196" class="mono" font-size="11" fill="currentColor" opacity="0.65">direções principais</text>
+          </g>
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker>
+            <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker>
+            <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker>
+          </defs>
+          <!-- seta de rotacao -->
+          <g transform="translate(230,140)">
+            <path d="M -18 -22 A 30 30 0 1 1 -26 6" stroke="currentColor" fill="none" stroke-width="1.6" marker-end="url(#ar4)"/>
+            <text x="-14" y="-32" class="mono" font-size="12" fill="currentColor" font-weight="600">ω</text>
+            <text x="-40" y="42" class="mono" font-size="11" fill="currentColor" opacity="0.7">corpo rígido</text>
+          </g>
+          <!-- cilindro patch direito, base girada -->
+          <g transform="translate(300,44)">
+            <g stroke="currentColor" fill="none" stroke-width="1.2" opacity="0.5">
+              <path d="M 30 40 C 70 20 130 20 170 40 L 170 150 C 130 170 70 170 30 150 Z"/>
+              <path d="M 30 40 C 70 60 130 60 170 40" opacity="0.45"/>
+              <path d="M 30 76 C 70 96 130 96 170 76" opacity="0.28"/>
+              <path d="M 30 113 C 70 133 130 133 170 113" opacity="0.28"/>
+            </g>
+            <g stroke="#2a78d6" stroke-width="2.2" fill="none">
+              <line x1="100" y1="95" x2="114" y2="54" marker-end="url(#ar2)"/>
+            </g>
+            <g stroke="#eb6834" stroke-width="2.2" fill="none">
+              <line x1="100" y1="95" x2="149" y2="112" marker-end="url(#ar3)"/>
+            </g>
+            <circle cx="100" cy="95" r="3" fill="currentColor"/>
+            <text x="6" y="196" class="mono" font-size="11" fill="currentColor" opacity="0.65">a base girou, a casca não</text>
+          </g>
+          <!-- resultado -->
+          <g transform="translate(500,60)">
+            <rect x="0" y="0" width="184" height="60" fill="none" stroke="#eb6834" stroke-width="1.4"/>
+            <text x="12" y="22" class="mono" font-size="10.5" fill="#eb6834" font-weight="600">LOVE</text>
+            <text x="12" y="42" class="mono" font-size="11" fill="currentColor">ρ₁₂ = ½ω(κ₁−κ₂) ≠ 0</text>
+            <rect x="0" y="78" width="184" height="60" fill="none" stroke="#2a78d6" stroke-width="1.4"/>
+            <text x="12" y="100" class="mono" font-size="10.5" fill="#2a78d6" font-weight="600">SANDERS–KOITER</text>
+            <text x="12" y="120" class="mono" font-size="11" fill="currentColor">ρ₁₂ = 0 ✓</text>
+            <text x="0" y="172" class="mono" font-size="10.5" fill="currentColor" opacity="0.65">resíduo ∝ (κ₁−κ₂): zero na</text>
+            <text x="0" y="188" class="mono" font-size="10.5" fill="currentColor" opacity="0.65">placa e na esfera, máximo</text>
+            <text x="0" y="204" class="mono" font-size="10.5" fill="currentColor" opacity="0.65">no cilindro.</text>
+          </g>
+        </svg></div>
+    </figure>
+    <p class="wide" style="margin-top:24px">Uma rotação rígida ω em torno da normal não deforma
+    nada, mas <strong>gira as direções principais de curvatura em relação às coordenadas
+    convectadas</strong>. A medida de Love lê essa rotação da base como torção real.</p>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-sec="§5 Cinemática" data-t="A correção de Sanders">
+  <div class="rule"></div><span class="eyebrow">§ 5.5 · A correção de Sanders</span>
+  <h2>Subtraia exatamente o resíduo — e só ele</h2>
+  <div class="body">
+    <p class="wide">A rotação em torno da normal (o grau de liberdade <em>drilling</em>) é a parte
+    antissimétrica do gradiente tangencial:</p>
+    <div class="eq box"><div class="scroll">$$ \omega=\tfrac12\,\varepsilon^{\alpha\beta}u_{\beta|\alpha}
+    \qquad\text{(para movimento rígido, }\omega=\theta^{3})$$</div></div>
+    <div class="eq big box flexc" style="margin-top:26px"><div class="scroll">$$ \boxed{\;\rho_{\alpha\beta}
+    =-\tfrac12\big(\varphi_{\alpha|\beta}+\varphi_{\beta|\alpha}\big)
+    +\tfrac12\,\omega\big(b^{\lambda}_{\alpha}\varepsilon_{\lambda\beta}
+    +b^{\lambda}_{\beta}\varepsilon_{\lambda\alpha}\big)\;} $$</div></div>
+    <p class="wide" style="margin-top:30px">Por construção,
+    \(\gamma_{\alpha\beta}\equiv0\) <strong>e</strong> \(\rho_{\alpha\beta}\equiv0\) para qualquer
+    movimento de corpo rígido. O coeficiente ½ segue da normalização de ω adotada — o que o
+    <em>fixa</em> não é a convenção, e sim a condição de corpo rígido.</p>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-sec="§5 Cinemática" data-t='Por que é "de graça"'>
+  <div class="rule"></div><span class="eyebrow">§ 5.5 · O argumento de Koiter</span>
+  <h2>Por que a correção não custa precisão nenhuma</h2>
+  <div class="body center">
+    <div style="max-width:1180px">
+      <div class="callout mem" style="font-size:29px">
+        <span class="label" style="font-size:20px">Best first approximation</span>
+        <p style="font-size:29px">O termo de Sanders é O(b·u), enquanto ρ é O(u/L²). Onde a flexão de
+        fato domina — perto de bordas, com L ~ √(Rh) — a razão entre eles é
+        <strong>O(√(h/R)) → 0</strong>.</p>
+        <p style="font-size:29px">Onde a razão <em>não</em> é pequena, a energia de flexão já é
+        desprezível frente à de membrana.</p>
+        <p style="font-size:29px"><strong>A correção altera a energia por uma quantidade da ordem do
+        erro que a primeira aproximação já admite (H5): não custa precisão e compra consistência
+        exata.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-sec="§6 Esforços" data-t="Esforços internos">
+  <div class="rule"></div><span class="eyebrow">§ 6 · Os esforços internos</span>
+  <h2 class="sm">O que sobra da tensão 3D depois de integrar na espessura</h2>
+  <div class="body">
+    <figure style="height:auto">
+      <div class="figbox" style="flex:none"><svg viewBox="0 0 700 250" role="img"
+             aria-label="Elemento de casca mostrando, no painel da esquerda, os esforços de membrana N elevado a alfa beta e os cortantes Q elevado a alfa, e no painel da direita os momentos fletores e de torção M elevado a alfa beta representados por setas de ponta dupla.">
+          <defs>
+            <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a78d6"/></marker>
+            <marker id="fq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1baf7a"/></marker>
+            <marker id="fm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eb6834"/></marker>
+            <g id="elem">
+              <polygon points="60,50 210,80 165,152 15,122" fill="currentColor" fill-opacity="0.05"
+                       stroke="currentColor" stroke-width="1.5" stroke-opacity="0.75"/>
+              <line x1="60" y1="50" x2="15" y2="122" stroke="currentColor" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+            </g>
+          </defs>
+
+          <!-- PAINEL A -->
+          <g transform="translate(10,40)">
+            <use href="#elem"/>
+            <g stroke="#2a78d6" stroke-width="2.1" fill="none">
+              <line x1="187" y1="116" x2="241" y2="127" marker-end="url(#fa)"/>
+              <line x1="187" y1="116" x2="168" y2="147" marker-end="url(#fa)"/>
+              <line x1="90" y1="137" x2="64" y2="179" marker-end="url(#fa)"/>
+              <line x1="90" y1="137" x2="129" y2="145" marker-end="url(#fa)"/>
+            </g>
+            <g stroke="#1baf7a" stroke-width="2.1" fill="none">
+              <line x1="187" y1="116" x2="206" y2="70" marker-end="url(#fq)"/>
+              <line x1="90" y1="137" x2="74" y2="93" marker-end="url(#fq)"/>
+            </g>
+            <g class="mono" font-size="11" fill="currentColor">
+              <text x="245" y="131" fill="#2a78d6">N¹¹</text>
+              <text x="170" y="166" fill="#2a78d6">N¹²</text>
+              <text x="33" y="192" fill="#2a78d6">N²²</text>
+              <text x="133" y="151" fill="#2a78d6">N²¹</text>
+              <text x="210" y="66" fill="#1baf7a">Q¹</text>
+              <text x="52" y="88" fill="#1baf7a">Q²</text>
+            </g>
+            <text x="10" y="14" class="mono" font-size="11.5" font-weight="600" fill="currentColor">(a) FORÇAS</text>
+            <text x="10" y="205" class="mono" font-size="10.5" fill="currentColor" opacity="0.6">N [N/m] no plano tangente · Q [N/m] ao longo de a₃</text>
+          </g>
+
+          <line x1="352" y1="34" x2="352" y2="240" stroke="currentColor" opacity="0.18" stroke-width="1"/>
+
+          <!-- PAINEL B -->
+          <g transform="translate(370,40)">
+            <use href="#elem"/>
+            <g stroke="#eb6834" stroke-width="2.1" fill="none">
+              <line x1="221" y1="94" x2="189" y2="145" marker-end="url(#fm)" marker-start="url(#fm)"/>
+              <line x1="219" y1="122" x2="270" y2="133" marker-end="url(#fm)" marker-start="url(#fm)"/>
+            </g>
+            <g class="mono" font-size="11" fill="#eb6834">
+              <text x="226" y="88">M¹¹  flexão</text>
+              <text x="222" y="152">M¹²  torção</text>
+            </g>
+            <text x="10" y="14" class="mono" font-size="11.5" font-weight="600" fill="currentColor">(b) MOMENTOS · face θ¹</text>
+            <text x="10" y="192" class="mono" font-size="10.5" fill="currentColor" opacity="0.6">seta dupla = vetor-momento · M [N]</text>
+            <text x="10" y="207" class="mono" font-size="10.5" fill="currentColor" opacity="0.6">a face θ² carrega M²² e M²¹ de forma análoga</text>
+          </g>
+        </svg></div>
+    </figure>
+    <div class="eq box" style="margin-top:24px"><div class="scroll">$$ N^{\alpha\beta}=\int_{-h/2}^{h/2}\!\sigma^{\alpha\beta}\mu\,\mathrm d\zeta,
+    \qquad
+    M^{\alpha\beta}=\int_{-h/2}^{h/2}\!\sigma^{\alpha\beta}\zeta\,\mu\,\mathrm d\zeta,
+    \qquad
+    Q^{\alpha}=\int_{-h/2}^{h/2}\!\sigma^{\alpha3}\mu\,\mathrm d\zeta $$</div></div>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-sec="§6 Esforços" data-t="Q é reativo">
+  <div class="rule"></div><span class="eyebrow">§ 6 · O status especial de Q<sup>α</sup></span>
+  <h2>O cortante não é constitutivo — é reativo</h2>
+  <div class="body center">
+    <div style="max-width:1180px">
+      <p class="wide" style="font-size:30px">Como H2 impõe γ<sub>α3</sub> = 0, a lei constitutiva
+      daria \(Q^{\alpha}=G\cdot0\cdot h=0\) — o que é absurdo, porque a casca claramente transmite
+      cortante.</p>
+      <div class="eq big box geoc"><div class="scroll">$$ Q^{\alpha}=M^{\alpha\beta}{}_{|\beta} $$</div></div>
+      <p class="wide" style="font-size:30px;margin-top:26px">A saída: na teoria de Kirchhoff–Love,
+      \(Q^{\alpha}\) é o <strong>multiplicador de Lagrange da restrição de Kirchhoff</strong>. Ele
+      sai das próprias equações de equilíbrio, não de uma lei de material — exatamente o papel que o
+      cortante desempenha na viga de Euler–Bernoulli.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-sec="§6 Esforços" data-t="Lei constitutiva">
+  <div class="rule"></div><span class="eyebrow">§ 6.1 · Lei constitutiva de primeira aproximação</span>
+  <h2>Os termos ímpares em ζ somem: membrana e flexão desacoplam</h2>
+  <div class="body">
+    <div class="eq box mem"><div class="scroll">$$ N^{\alpha\beta}=H^{\alpha\beta\lambda\mu}\gamma_{\lambda\mu},
+    \qquad
+    M^{\alpha\beta}=\frac{h^{2}}{12}H^{\alpha\beta\lambda\mu}\rho_{\lambda\mu} $$</div></div>
+    <div class="eq" style="margin-top:20px"><div class="scroll">$$ H^{\alpha\beta\lambda\mu}=\frac{Eh}{1-\nu^{2}}
+    \left[\frac{1-\nu}{2}\big(a^{\alpha\lambda}a^{\beta\mu}+a^{\alpha\mu}a^{\beta\lambda}\big)+\nu\,a^{\alpha\beta}a^{\lambda\mu}\right] $$</div></div>
+    <div class="eq box flexc" style="margin-top:20px"><div class="scroll">$$ N^{\alpha\beta}=\frac{Eh}{1-\nu^{2}}\Big[(1-\nu)\gamma^{\alpha\beta}+\nu a^{\alpha\beta}\gamma^{\lambda}_{\lambda}\Big],
+    \qquad
+    M^{\alpha\beta}=D\Big[(1-\nu)\rho^{\alpha\beta}+\nu a^{\alpha\beta}\rho^{\lambda}_{\lambda}\Big] $$</div></div>
+    <p class="wide" style="margin-top:24px;font-size:24px;color:var(--ink-3)">
+    \(D=Eh^{3}/[12(1-\nu^{2})]\). Confira na placa: com \(\rho_{\alpha\beta}=-w_{,\alpha\beta}\),
+    isso dá \(M_{xx}=-D(w_{,xx}+\nu w_{,yy})\) — exatamente Kirchhoff.</p>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-sec="§6 Esforços" data-t="Tensão na espessura">
+  <div class="rule"></div><span class="eyebrow">§ 6.1 · Recuperação da tensão</span>
+  <h2 class="sm">A tensão é linear em ζ — a face crítica é sempre uma das externas</h2>
+  <div class="body two b">
+    <figure>
+      <div class="chart-head"><span class="chart-title">Distribuição através da espessura</span></div>
+      <div class="legend" id="dlg-thk"></div>
+      <div class="chart-holder"><svg id="d-thickness" role="img"
+        aria-label="Perfil de tensão através da espessura: parcela de membrana constante, parcela de flexão linear em zeta, e a soma."></svg></div>
+    </figure>
+    <div>
+      <div class="eq big box"><div class="scroll">$$ \sigma^{\alpha\beta}(\zeta)\simeq
+      \underbrace{\frac{N^{\alpha\beta}}{h}}_{\textstyle\text{membrana}}
+      +\underbrace{\frac{12M^{\alpha\beta}}{h^{3}}\zeta}_{\textstyle\text{flexão}} $$</div></div>
+      <p style="margin-top:28px">A hipótese H2 (fibra reta) força a deformação a ser linear em ζ, e
+      portanto a tensão também.</p>
+      <p>O ponto onde a soma cruza o zero — a "linha neutra" — só coincide com a superfície média
+      quando N = 0.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-sec="§7 Energia" data-t="Energia potencial total">
+  <div class="rule"></div><span class="eyebrow">§ 7 · Energia potencial total</span>
+  <h2>A integral de volume colapsa numa integral de superfície</h2>
+  <div class="body">
+    <div class="eq big box mem"><div class="scroll">$$ U=\frac12\int_{S}\Big(N^{\alpha\beta}\gamma_{\alpha\beta}+M^{\alpha\beta}\rho_{\alpha\beta}\Big)\mathrm dA $$</div></div>
+    <div class="eq" style="margin-top:22px"><div class="scroll">$$ U=\frac12\int_{S}\Big\{
+    \underbrace{\frac{Eh}{1-\nu^{2}}\Big[(1-\nu)\gamma^{\alpha\beta}\gamma_{\alpha\beta}+\nu\big(\gamma^{\alpha}_{\alpha}\big)^{2}\Big]}_{\textstyle\text{membrana}}
+    +\underbrace{D\Big[(1-\nu)\rho^{\alpha\beta}\rho_{\alpha\beta}+\nu\big(\rho^{\alpha}_{\alpha}\big)^{2}\Big]}_{\textstyle\text{flexão}}\Big\}\mathrm dA $$</div></div>
+    <div class="eq box" style="margin-top:22px"><div class="scroll">$$ \Pi[\mathbf u]=U[\mathbf u]-\int_{S}\big(p^{\alpha}u_\alpha+p^{3}w\big)\mathrm dA
+    -\oint_{\partial S}\big(\bar T^{\alpha}u_\alpha+\bar V w+\bar M\,\partial_\nu w\big)\mathrm ds $$</div></div>
+    <p class="wide" style="margin-top:24px">O princípio é o de sempre: <strong>δΠ = 0 para toda
+    variação admissível</strong>. Equações de campo e condições de contorno naturais estão todas
+    contidas nessa frase.</p>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-sec="§7 Energia" data-t="Duas observações">
+  <div class="rule"></div><span class="eyebrow">§ 7 · Duas observações que valem a aula inteira</span>
+  <h2>Sem termo cruzado, e cinco ordens de grandeza de diferença</h2>
+  <div class="body two">
+    <div class="callout mem">
+      <span class="label">1 · Não há termo cruzado N–ρ</span>
+      <p>Isso é consequência de <strong>H5</strong>, não uma verdade geométrica.</p>
+      <p>Em cascas laminadas assimétricas o acoplamento reaparece (a matriz B da teoria clássica de
+      laminados). Em casca homogênea ele existe, mas é O(h/R) — abaixo da precisão da teoria.</p>
+    </div>
+    <div class="callout">
+      <span class="label">2 · A razão entre as rigidezes</span>
+      <div class="eq" style="margin:6px 0 14px"><div class="scroll">$$ \frac{D}{Eh\,R^{2}}=\frac{h^{2}}{12(1-\nu^{2})R^{2}} $$</div></div>
+      <p>Para h/R = 1/100 isso vale <strong>≈ 9·10⁻⁶</strong>. A membrana é cinco ordens de grandeza
+      mais rígida — daí a casca <em>preferir</em> resistir por membrana sempre que a geometria e os
+      apoios permitirem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-sec="§8 Equilíbrio" data-t="A variação, passo a passo">
+  <div class="rule"></div><span class="eyebrow">§ 8.1 · A variação, passo a passo</span>
+  <h2>Quatro movimentos e as equações caem prontas</h2>
+  <div class="body">
+    <ol class="steps" style="font-size:26px">
+      <li>Varie (16) e (24): \(\delta\gamma_{\alpha\beta}\) e \(\delta\rho_{\alpha\beta}\) em termos
+      de \(\delta u_\alpha\) e \(\delta w\).</li>
+      <li>Integre por partes na superfície:
+      <div class="eq" style="margin:12px 0"><div class="scroll">$$ \int_S T^{\alpha\beta}\delta u_{\alpha|\beta}\,\mathrm dA
+      =\oint_{\partial S}T^{\alpha\beta}\nu_\beta\,\delta u_\alpha\,\mathrm ds-\int_S T^{\alpha\beta}{}_{|\beta}\,\delta u_\alpha\,\mathrm dA $$</div></div></li>
+      <li>O termo \(-\!\int M^{\alpha\beta}\delta w_{|\alpha\beta}\) exige <em>duas</em> integrações
+      por partes — é daí que nascem o cortante e as condições de contorno de Kirchhoff.</li>
+      <li>Colete os coeficientes de \(\delta u_\alpha\) e \(\delta w\): no interior dão as equações
+      de campo, na borda as condições naturais.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 32 -->
+<section class="slide" data-sec="§8 Equilíbrio" data-t="Equações de campo">
+  <div class="rule"></div><span class="eyebrow">§ 8.2 · Equações de campo</span>
+  <h2>As três equações da casca</h2>
+  <div class="body">
+    <div class="eq big box mem"><div class="scroll">$$ \begin{aligned}
+    N^{\alpha\beta}{}_{|\beta}-b^{\alpha}_{\lambda}Q^{\lambda}+\tfrac12\varepsilon^{\mu\alpha}S_{|\mu}+p^{\alpha}&=0\\[6pt]
+    Q^{\alpha}{}_{|\alpha}+b_{\alpha\beta}N^{\alpha\beta}+p^{3}&=0\\[6pt]
+    Q^{\alpha}&=M^{\alpha\beta}{}_{|\beta}
+    \end{aligned} $$</div></div>
+    <div class="two" style="margin-top:30px">
+      <div>
+        <p>onde \(S=b^{\lambda}_{\alpha}\varepsilon_{\lambda\beta}M^{\alpha\beta}\) é o termo que vem
+        <em>exclusivamente</em> da correção de Sanders.</p>
+      </div>
+      <p>Ele <strong>se anula identicamente em placas e em cascas esféricas</strong> — onde
+      \(b^{\lambda}_{\alpha}\propto\delta^{\lambda}_{\alpha}\) e a contração com
+      \(\varepsilon_{\alpha\beta}\) mata o tensor simétrico \(M^{\alpha\beta}\). Precisamente os
+      casos em que a teoria de Love já era consistente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-sec="§8 Equilíbrio" data-t="Duas verificações">
+  <div class="rule"></div><span class="eyebrow">§ 8.2 · Duas verificações obrigatórias</span>
+  <h2>Se não reduz aos casos conhecidos, está errado</h2>
+  <div class="body two">
+    <div class="callout mem">
+      <span class="label">Placa · b = 0</span>
+      <p>A primeira equação vira \(N^{\alpha\beta}{}_{|\beta}+p^{\alpha}=0\) — estado plano de
+      tensão.</p>
+      <p>A segunda, com \(Q^{\alpha}=M^{\alpha\beta}{}_{|\beta}\) e a lei constitutiva, reduz-se a</p>
+      <div class="eq big" style="margin:12px 0 0"><div class="scroll">$$ D\,\nabla^{4}w=p^{3} $$</div></div>
+      <p style="font-size:22px;color:var(--ink-3);margin-top:10px">Lagrange, 1811.</p>
+    </div>
+    <div class="callout geo">
+      <span class="label">Esfera sob pressão</span>
+      <p>Com \(b_{\alpha\beta}=-a_{\alpha\beta}/R\), \(N^{\alpha\beta}=Na^{\alpha\beta}\) e
+      \(M\equiv0\), a segunda equação dá \(-2N/R+p=0\), ou seja</p>
+      <div class="eq big" style="margin:12px 0 0"><div class="scroll">$$ N=\frac{pR}{2} $$</div></div>
+      <p style="font-size:22px;color:var(--ink-3);margin-top:10px">A tensão de membrana do vaso
+      esférico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-sec="§8 Equilíbrio" data-t="Contorno e Kirchhoff">
+  <div class="rule"></div><span class="eyebrow">§ 8.3 · Condições de contorno</span>
+  <h2>Cinco pares força–deslocamento, quatro deslocamentos: o paradoxo de Kirchhoff</h2>
+  <div class="body">
+    <p class="wide">O momento torsor de borda \(M_{\nu\tau}=M^{\alpha\beta}\nu_\alpha\tau_\beta\) é
+    absorvido pelo cortante:</p>
+    <div class="eq big box flexc"><div class="scroll">$$ V=Q^{\alpha}\nu_\alpha+\frac{\partial M_{\nu\tau}}{\partial s}
+    \qquad\text{(cortante efetivo de Kirchhoff)} $$</div></div>
+    <div class="two" style="margin-top:30px">
+      <div>
+        <p>e nos cantos sobra uma <strong>força concentrada</strong>
+        \(\llbracket M_{\nu\tau}\rrbracket\), o salto do torsor.</p>
+        <p style="font-size:24px">Os quatro pares conjugados: \((N_{\nu\nu},u_\nu)\),
+        \((N^{\text{ef}}_{\nu\tau},u_\tau)\), \((V,w)\), \((M_{\nu\nu},\partial_\nu w)\).</p>
+      </div>
+      <div class="callout" style="margin:0">
+        <span class="label">Consequência prática</span>
+        <p>Uma placa retangular simplesmente apoiada precisa de <strong>ancoragem nos cantos</strong>.
+        Sem ela, os cantos levantam — efeito real, previsto por essa força de canto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-sec="§8 Equilíbrio" data-t="A arquitetura da teoria">
+  <div class="rule"></div><span class="eyebrow">§ 8 · A arquitetura da teoria</span>
+  <h2 class="sm">Fixadas 𝒟 e ℋ, o princípio variacional <em>determina</em> 𝒟*</h2>
+  <div class="body">
+    <figure style="height:auto">
+      <div class="figbox" style="flex:none"><svg viewBox="0 0 700 220" role="img"
+             aria-label="Diagrama de operadores: o campo de deslocamento passa pelo operador cinemático para gerar as deformações de membrana e de curvatura, a lei constitutiva as leva aos esforços, e o operador adjunto do cinemático leva os esforços às cargas; o princípio variacional é o que garante que os dois operadores sejam adjuntos.">
+          <defs>
+            <marker id="fl" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker>
+          </defs>
+          <g stroke="currentColor" fill="none" stroke-width="1.4">
+            <rect x="14" y="62" width="118" height="56"/>
+            <rect x="204" y="62" width="140" height="56"/>
+            <rect x="416" y="62" width="140" height="56"/>
+            <rect x="620" y="62" width="66" height="56"/>
+            <line x1="132" y1="90" x2="198" y2="90" marker-end="url(#fl)"/>
+            <line x1="344" y1="90" x2="410" y2="90" marker-end="url(#fl)"/>
+            <line x1="556" y1="90" x2="614" y2="90" marker-end="url(#fl)"/>
+          </g>
+          <g class="mono" font-size="13" fill="currentColor" text-anchor="middle">
+            <text x="73" y="86">u<tspan font-size="9" dy="3">α</tspan><tspan dy="-3">, w</tspan></text>
+            <text x="274" y="86">γ<tspan font-size="9" dy="3">αβ</tspan><tspan dy="-3">, ρ</tspan><tspan font-size="9" dy="3">αβ</tspan></text>
+            <text x="486" y="86">N<tspan font-size="9" dy="-5">αβ</tspan><tspan dy="5">, M</tspan><tspan font-size="9" dy="-5">αβ</tspan></text>
+            <text x="653" y="86">p<tspan font-size="9" dy="-5">α</tspan><tspan dy="5">, p</tspan><tspan font-size="9" dy="-5">3</tspan></text>
+          </g>
+          <g class="mono" font-size="9.5" fill="currentColor" opacity="0.6" text-anchor="middle">
+            <text x="73" y="108">deslocamento</text>
+            <text x="274" y="108">deformação</text>
+            <text x="486" y="108">esforço</text>
+            <text x="653" y="108">carga</text>
+          </g>
+          <g class="mono" font-size="11" text-anchor="middle">
+            <text x="165" y="80" fill="#2a78d6" font-weight="600">𝒟</text>
+            <text x="165" y="106" fill="currentColor" opacity="0.65" font-size="9.5">(16),(24)</text>
+            <text x="377" y="80" fill="#1baf7a" font-weight="600">ℋ</text>
+            <text x="377" y="106" fill="currentColor" opacity="0.65" font-size="9.5">(26)</text>
+            <text x="585" y="80" fill="#eb6834" font-weight="600">𝒟*</text>
+            <text x="585" y="106" fill="currentColor" opacity="0.65" font-size="9.5">(33)</text>
+          </g>
+          <!-- laço variacional -->
+          <path d="M 73 130 L 73 172 L 585 172 L 585 130" stroke="currentColor" fill="none"
+                stroke-width="1.2" stroke-dasharray="5 4" opacity="0.55" marker-end="url(#fl)"/>
+          <text x="329" y="190" class="mono" font-size="11" fill="currentColor" text-anchor="middle">
+            δΠ = 0 &#8658; 𝒟* é exatamente o adjunto de 𝒟</text>
+          <text x="329" y="30" class="mono" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.8">
+            𝒟(movimento rígido) = 0 &#8660; 𝒟*(esforços) é auto-equilibrado</text>
+          <line x1="14" y1="40" x2="686" y2="40" stroke="currentColor" opacity="0.15" stroke-width="1"/>
+        </svg></div>
+    </figure>
+    <p class="wide" style="margin-top:26px">É por isso que consertar ρ<sub>αβ</sub> (§5.5) conserta
+    <strong>simultaneamente</strong> as equações de equilíbrio: as duas pontas do diagrama estão
+    travadas uma na outra.</p>
+  </div>
+</section>
+
+<!-- 36 -->
+<section class="slide" data-sec="§9 Consequências" data-t="Rigidez e dupla escala">
+  <div class="rule"></div><span class="eyebrow">§ 9.1–9.2 · Consequências das hipóteses</span>
+  <h2>O preço de H2, e a dupla escala que ele cria</h2>
+  <div class="body two">
+    <div class="callout">
+      <span class="label">9.1 · Rigidez superestimada</span>
+      <p>Suprimir γ<sub>α3</sub> é impor uma restrição cinemática. Pelo princípio da energia mínima,
+      <strong>toda restrição enrijece</strong>: Kirchhoff–Love é um limite superior de rigidez.</p>
+      <p style="font-size:23px">O erro é O((h/L)²) e fica inaceitável com casca espessa, ondas
+      curtas (modos altos, cargas concentradas) ou E/G alto (laminados, sanduíches). Aí vai-se para
+      Reissner–Mindlin/Naghdi.</p>
+    </div>
+    <div class="callout mem">
+      <span class="label">9.2 · A camada limite de flexão</span>
+      <div class="eq big" style="margin:6px 0 14px"><div class="scroll">$$ \ell=\frac1\beta=\frac{\sqrt{Rh}}{[3(1-\nu^{2})]^{1/4}}\approx0{,}78\sqrt{Rh} $$</div></div>
+      <p>A <strong>média geométrica</strong> entre espessura e raio. Num tubo de R = 500 mm e
+      h = 5 mm, ℓ ≈ 39 mm: a flexão de borda sumiu em 12 cm.</p>
+      <p style="font-size:23px">É a razão de ser da teoria de camada limite das cascas — e de o
+      elemento finito exigir malha refinada só perto das bordas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 37 -->
+<section class="slide" data-sec="§9 Consequências" data-t="Onde a flexão manda">
+  <div class="rule"></div><span class="eyebrow">§ 9.3 · Membrana × flexão</span>
+  <h2 class="sm">Ondas longas são membrana; ondas curtas, flexão</h2>
+  <div class="body two b">
+    <figure>
+      <div class="chart-head">
+        <span class="chart-title">Onde a flexão alcança a membrana</span>
+        <span class="chart-sub">ν = 0,3 · estimativa de ordem de grandeza</span>
+      </div>
+      <div class="legend" id="dlg-cross"></div>
+      <div class="chart-holder"><svg id="d-crossover" role="img"
+        aria-label="Gráfico log-log da razão entre energia de flexão e energia de membrana em função do número de ondas circunferenciais, para três esbeltezes."></svg></div>
+    </figure>
+    <div>
+      <div class="eq box"><div class="scroll">$$ \frac{U_{\text{flexão}}}{U_{\text{membrana}}}\sim\frac{h^{2}n^{4}}{12(1-\nu^{2})R^{2}} $$</div></div>
+      <div class="eq box flexc" style="margin-top:20px"><div class="scroll">$$ n^{\ast}=\big[12(1-\nu^{2})\big]^{1/4}\sqrt{R/h}\approx1{,}82\sqrt{R/h} $$</div></div>
+      <p style="margin-top:26px">Para R/h = 500 o cruzamento só ocorre em n ≈ 41. Abaixo disso a
+      rigidez de flexão é irrelevante — e é exatamente por isso que a correção de Sanders, sendo um
+      termo <strong>dentro</strong> da energia de flexão, nunca pode estragar o resultado.</p>
+      <p style="font-size:22px;color:var(--ink-3)">A estimativa supõe deformação predominantemente
+      radial (γ ~ w/R); em modos inextensionais a energia de membrana se anula e a flexão domina em
+      qualquer n.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 38 -->
+<section class="slide" data-sec="§9 Consequências" data-t="Curvatura de Gauss">
+  <div class="rule"></div><span class="eyebrow">§ 9.4 · Curvatura de Gauss</span>
+  <h2>O sinal de K muda a física — e até o tipo da EDP</h2>
+  <div class="body">
+    <div class="hyps">
+      <div class="hyp"><span class="id" style="color:var(--mem)">K = 0</span><div>
+        <h4>Cilindro, cone, superfícies desenvolvíveis · EDP parabólica</h4>
+        <p>Existem modos <strong>inextensionais</strong>: γ<sub>αβ</sub> = 0 com ρ<sub>αβ</sub> ≠ 0.
+        A casca amassa gastando só energia de flexão — é por isso que uma lata vazia cede num modo
+        de losangos.</p></div></div>
+      <div class="hyp"><span class="id" style="color:var(--geo)">K &gt; 0</span><div>
+        <h4>Cúpula, esfera · EDP elíptica</h4>
+        <p>Fechada, <strong>não admite modo inextensional algum</strong> — a rigidez é de membrana,
+        altíssima. Um ovo suporta compressão notável.</p></div></div>
+      <div class="hyp"><span class="id">K &lt; 0</span><div>
+        <h4>Sela, hiperboloide · EDP hiperbólica</h4>
+        <p>Perturbações de borda <strong>propagam ao longo das características</strong> em vez de
+        decair localmente. Torres de resfriamento se analisam com esse cuidado.</p></div></div>
+    </div>
+    <p class="wide" style="margin-top:26px"><strong>A mesma teoria descreve três físicas
+    diferentes</strong>, e as condições de contorno admissíveis mudam com elas.</p>
+  </div>
+</section>
+
+<!-- 39 -->
+<section class="slide" data-sec="§9 Consequências" data-t="Dualidade e consistência">
+  <div class="rule"></div><span class="eyebrow">§ 9.5–9.6 · O que a correção compra</span>
+  <h2>Dualidade exata — e equilíbrio global identicamente satisfeito</h2>
+  <div class="body two">
+    <div class="callout geo">
+      <span class="label">9.5 · Dualidade estático-geométrica</span>
+      <p>Nas medidas de Sanders–Koiter, as equações homogêneas de <em>equilíbrio</em> e as de
+      <em>compatibilidade</em> são formalmente idênticas sob</p>
+      <div class="eq" style="margin:10px 0"><div class="scroll">$$ N^{\alpha\beta}\leftrightarrow\rho_{\alpha\beta},
+      \qquad M^{\alpha\beta}\leftrightarrow-\gamma_{\alpha\beta} $$</div></div>
+      <p style="font-size:23px">(Goldenveizer, Lur'e.) Com as medidas de Love vale só a menos de
+      O(h/R) — e some o poder prático de converter soluções de um problema em soluções do dual.</p>
+    </div>
+    <div class="callout mem">
+      <span class="label">9.6 · O argumento decisivo</span>
+      <p>Tome um movimento virtual de corpo rígido δu. Se as medidas de deformação são
+      <em>exatamente</em> nulas nele, então δU = 0, e o princípio dos trabalhos virtuais exige
+      δW = 0 para qualquer corpo rígido.</p>
+      <p><strong>Ou seja: as seis condições globais de equilíbrio (3 forças + 3 momentos) ficam
+      identicamente satisfeitas.</strong></p>
+      <p style="font-size:23px">Com Love isso falha por termos O(h/R): existem carregamentos
+      globalmente equilibrados para os quais o sistema não tem solução.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-sec="§9 Consequências" data-t="Limites e travamento">
+  <div class="rule"></div><span class="eyebrow">§ 9.7–9.9 · Os limites</span>
+  <h2>O que a teoria não vê, e o que ela deixa de herança</h2>
+  <div class="body two">
+    <div>
+      <h4 style="font-family:'Archivo';font-size:27px;margin:0 0 14px">O que a teoria não vê</h4>
+      <ul class="tick">
+        <li><strong>σ³³ e σ<sup>α3</sup> reais.</strong> Recuperáveis <em>a posteriori</em>, nunca
+        incógnitas primárias. Delaminação e esmagamento por contato ficam fora do alcance.</li>
+        <li><strong>Efeitos de borda 3D.</strong> Numa faixa de largura ~h junto à borda livre, a
+        solução exata difere qualitativamente de <em>qualquer</em> teoria 2D.</li>
+        <li><strong>Variação de espessura.</strong> Imposta nula por H3, reconstruída por Poisson só
+        depois.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="callout" style="margin-top:0">
+        <span class="label">9.8 · Travamento numérico</span>
+        <p style="font-size:23px">A razão 12R²/h² mal-condiciona a discretização: <em>membrane
+        locking</em> e <em>shear locking</em>. Integração reduzida e formulações mistas existem para
+        contornar isso. <strong>O locking não é defeito do método numérico — é a assinatura discreta
+        da dupla escala de §9.2.</strong></p>
+      </div>
+      <div class="callout geo">
+        <span class="label">9.9 · O ponto de partida da estabilidade</span>
+        <p style="font-size:23px">É sobre esta teoria linear que Koiter (1945) construiu a teoria de
+        estabilidade inicial pós-crítica. Cascas com energia de membrana dominante são extremamente
+        <strong>sensíveis a imperfeições</strong>: um cilindro sob compressão axial flamba a 20–30 %
+        da carga clássica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-sec="§10 Exemplo" data-t="Cilindro engastado">
+  <div class="rule"></div><span class="eyebrow">§ 10 · Exemplo fechado</span>
+  <h2>Cilindro longo engastado sob pressão interna</h2>
+  <div class="body">
+    <p class="wide">O engaste proíbe a dilatação radial de membrana w<sub>∞</sub> = pR²/(Eh) — e é
+    essa incompatibilidade que gera flexão. Particularizando (33) para o caso axissimétrico:</p>
+    <div class="eq box"><div class="scroll">$$ D\,w''''+\frac{Eh}{R^{2}}w=p,
+    \qquad \beta^{4}=\frac{3(1-\nu^{2})}{R^{2}h^{2}} $$</div></div>
+    <div class="eq big box mem" style="margin-top:20px"><div class="scroll">$$ w(x)=\frac{pR^{2}}{Eh}\Big[1-e^{-\beta x}\big(\cos\beta x+\sin\beta x\big)\Big] $$</div></div>
+    <div class="eq big box flexc" style="margin-top:20px"><div class="scroll">$$ \frac{\sigma_x^{\text{flexão}}(0)}{\sigma_\theta^{\text{membrana}}}
+    =\frac{\sqrt3}{\sqrt{1-\nu^{2}}}\approx1{,}82 $$</div></div>
+    <p class="wide" style="margin-top:22px">Essa razão <strong>não depende de h/R</strong>. Por mais
+    fina que seja a casca, a flexão de borda é sempre ~1,8 vez a membrana.</p>
+  </div>
+</section>
+
+<!-- 42 -->
+<section class="slide" data-sec="§10 Exemplo" data-t="Camada limite universal">
+  <div class="rule"></div><span class="eyebrow">§ 10 · A camada limite</span>
+  <h2 class="sm">Reescalado por ℓ, o problema perde todos os parâmetros</h2>
+  <div class="body two">
+    <figure>
+      <div class="chart-head"><span class="chart-title">Forma universal</span>
+      <span class="chart-sub">abscissa x/ℓ</span></div>
+      <div class="legend" id="dlg-bl"></div>
+      <div class="chart-holder"><svg id="d-bl" role="img"
+        aria-label="Perfil normalizado do deslocamento radial e da tensão axial de flexão ao longo do eixo do cilindro, em múltiplos do comprimento da camada limite."></svg></div>
+    </figure>
+    <figure>
+      <div class="chart-head"><span class="chart-title">Extensão física</span>
+      <span class="chart-sub">w/w∞ × x/R, três esbeltezes</span></div>
+      <div class="legend" id="dlg-w"></div>
+      <div class="chart-holder"><svg id="d-w" role="img"
+        aria-label="Deslocamento radial normalizado em função de x sobre R para três razões raio-espessura; quanto mais fina a casca, mais estreita a região perturbada."></svg></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 43 -->
+<section class="slide" data-sec="§10 Exemplo" data-t="Números do exemplo">
+  <div class="rule"></div><span class="eyebrow">§ 10 · Os números</span>
+  <h2>O que muda com h/R não é a intensidade — é a extensão</h2>
+  <div class="body">
+    <div class="tw">
+      <table>
+        <thead><tr><th>Grandeza</th><th>Expressão</th><th class="num-col">R/h = 20</th><th class="num-col">R/h = 100</th><th class="num-col">R/h = 500</th></tr></thead>
+        <tbody>
+          <tr><td>Comprimento da camada limite</td><td class="sym">ℓ/R = 0,778 √(h/R)</td><td class="sym num-col">0,174</td><td class="sym num-col">0,078</td><td class="sym num-col">0,035</td></tr>
+          <tr><td>Alcance prático (≈ 3ℓ)</td><td class="sym">3ℓ/R</td><td class="sym num-col">0,52</td><td class="sym num-col">0,23</td><td class="sym num-col">0,10</td></tr>
+          <tr><td>Momento no engaste</td><td class="sym">|M<sub>x</sub>(0)| = 0,303 pRh</td><td class="sym num-col">0,303 pRh</td><td class="sym num-col">0,303 pRh</td><td class="sym num-col">0,303 pRh</td></tr>
+          <tr><td>Flexão / membrana no engaste</td><td class="sym">√3/√(1−ν²)</td><td class="sym num-col">1,82</td><td class="sym num-col">1,82</td><td class="sym num-col">1,82</td></tr>
+          <tr><td>Cruzamento flexão–membrana</td><td class="sym">n* = 1,82 √(R/h)</td><td class="sym num-col">8,1</td><td class="sym num-col">18,2</td><td class="sym num-col">40,6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="wide" style="margin-top:28px">Dimensionar um vaso de pressão só pela fórmula de
+    membrana <strong>subestima a tensão em ~80 %</strong> junto ao tampo — erro clássico, e caro.</p>
+  </div>
+</section>
+
+<!-- 44 -->
+<section class="slide" data-sec="§11 Exercícios" data-t="Exercícios — índice">
+  <div class="rule"></div><span class="eyebrow">§ 11 · Exercícios resolvidos</span>
+  <h2>Seis problemas, do cálculo geométrico ao dimensionamento</h2>
+  <div class="body">
+    <div class="toc">
+      <a href="#" data-go="44"><span class="n">E1</span><span class="t">Geometria de uma casca cilíndrica</span><span class="d">a, b, Γ, K, H — e a armadilha da orientação · §2</span></a>
+      <a href="#" data-go="45"><span class="n">E2</span><span class="t">Modo inextensional de um anel</span><span class="d">γ ≡ 0 com ρ ≠ 0 · §5, §9.4</span></a>
+      <a href="#" data-go="46"><span class="n">E3</span><span class="t">Esfera sob pressão interna</span><span class="d">Estado de membrana exato · §5, §6, §8</span></a>
+      <a href="#" data-go="47"><span class="n">E4</span><span class="t">Placa circular engastada</span><span class="d">A teoria reduz-se a Kirchhoff · §6, §8</span></a>
+      <a href="#" data-go="48"><span class="n">E5</span><span class="t">O termo de Sanders num cilindro</span><span class="d">Quanto vale S, de fato · §5.5, §8.2</span></a>
+      <a href="#" data-go="49"><span class="n">E6</span><span class="t">Dimensionamento de um tubo de aço</span><span class="d">Quanto erra o cálculo de membrana · §9.2, §10</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 45 E1 -->
+<section class="slide" data-sec="§11 Exercícios" data-t="E1 · Geometria do cilindro">
+  <div class="rule"></div>
+  <div class="exhead"><span class="exid">E1</span><span class="eyebrow">Geometria completa de uma casca cilíndrica · ver §2</span></div>
+  <h2 class="sm">\(\mathbf r=(x,\;R\cos\theta,\;R\sin\theta)\) — obtenha tudo</h2>
+  <div class="body two">
+    <div>
+      <p class="stp"><span class="n">1</span> Base e métrica:</p>
+      <div class="eq" style="margin:8px 0"><div class="scroll">$$ a_1=(1,0,0),\quad a_2=(0,-R\sin\theta,R\cos\theta) $$</div></div>
+      <div class="eq" style="margin:8px 0"><div class="scroll">$$ a_{\alpha\beta}=\begin{pmatrix}1&0\\0&R^{2}\end{pmatrix},\quad a=R^{2} $$</div></div>
+      <p class="stp"><span class="n">2</span> <strong>Cuidado com a orientação.</strong>
+      \(a_1\times a_2\) aponta para o eixo. A ordem das coordenadas fixa a orientação; para manter
+      a₃ exterior:</p>
+      <div class="eq" style="margin:8px 0"><div class="scroll">$$ a_3=-\frac{a_1\times a_2}{\sqrt a}=(0,\cos\theta,\sin\theta) $$</div></div>
+      <p style="font-size:22px;color:var(--ink-3)">Equivalente a numerar (θ, x). O que não se pode é
+      misturar: b<sub>αβ</sub> é linear em a₃ e troca de sinal junto.</p>
+    </div>
+    <div>
+      <p class="stp"><span class="n">3</span> \(a_{\alpha\beta}\) constante ⇒
+      \(\Gamma^{\lambda}_{\alpha\beta}=0\): derivada covariante = derivada parcial.</p>
+      <p class="stp"><span class="n">4</span> Única derivada segunda não nula:
+      \(a_{2,2}=-R\,a_3\), logo</p>
+      <div class="eq" style="margin:8px 0"><div class="scroll">$$ b_{\alpha\beta}=\begin{pmatrix}0&0\\0&-R\end{pmatrix},\qquad
+      b^{\alpha}_{\beta}=\begin{pmatrix}0&0\\0&-1/R\end{pmatrix} $$</div></div>
+      <div class="ans">
+        <span class="lbl">Resposta</span>
+        <div class="eq" style="margin:8px 0"><div class="scroll">$$ K=0,\qquad H=\frac{1}{2R},\qquad \kappa_1=0,\quad\kappa_2=\frac1R $$</div></div>
+      </div>
+      <p class="chk"><b>Confira.</b> K = 0 confirma que o cilindro é isométrico ao plano. E ele é
+      <em>não umbilical</em> (κ₁ ≠ κ₂): é por isso que é o caso crítico da correção de Sanders.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 46 E2 -->
+<section class="slide" data-sec="§11 Exercícios" data-t="E2 · Modo inextensional">
+  <div class="rule"></div>
+  <div class="exhead"><span class="exid">E2</span><span class="eyebrow">Modo inextensional de um anel cilíndrico · ver §5, §9.4</span></div>
+  <h2 class="sm">Existe deformação com γ ≡ 0 e ρ ≠ 0?</h2>
+  <div class="body two">
+    <div>
+      <p class="stp"><span class="n">1</span> Da eq. (16), com Γ = 0 e b₂₂ = −R:</p>
+      <div class="eq box mem" style="margin:10px 0"><div class="scroll">$$ \gamma_{ss}=\frac1R\Big(\frac{\partial v}{\partial\theta}+w\Big)=0
+      \;\Longleftrightarrow\; w=-\frac{\partial v}{\partial\theta} $$</div></div>
+      <p>Uma condição só, sobre duas funções: <strong>há uma família infinita de soluções</strong> —
+      os modos inextensionais.</p>
+      <p class="stp"><span class="n">2</span> Rotação da normal, eq. (15):
+      \(\varphi_2=w_{,\theta}-v\).</p>
+    </div>
+    <div>
+      <p class="stp"><span class="n">3</span> Mudança de curvatura, usando \(v_{,\theta}=-w\):</p>
+      <div class="eq" style="margin:10px 0"><div class="scroll">$$ \rho_{ss}=-\frac{1}{R^{2}}\Big(\frac{\partial^{2}w}{\partial\theta^{2}}+w\Big) $$</div></div>
+      <p class="stp"><span class="n">4</span> Com \(v=a\sin n\theta\), logo \(w=-a\,n\cos n\theta\):</p>
+      <div class="ans">
+        <span class="lbl">Resposta</span>
+        <div class="eq" style="margin:8px 0"><div class="scroll">$$ \gamma_{\alpha\beta}\equiv0,\qquad
+        \rho_{ss}=-\frac{a\,n\,(n^{2}-1)}{R^{2}}\cos n\theta $$</div></div>
+      </div>
+      <p class="chk"><b>Confira.</b> Para n = 1 o resultado é <em>zero</em> — e n = 1 é justamente a
+      translação rígida do anel. Para n ≥ 2, flexão pura. Aqui ω = 0, então
+      <strong>a correção de Sanders não contribui neste modo</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 47 E3 -->
+<section class="slide" data-sec="§11 Exercícios" data-t="E3 · Esfera sob pressão">
+  <div class="rule"></div>
+  <div class="exhead"><span class="exid">E3</span><span class="eyebrow">Esfera sob pressão interna, pela teoria completa · ver §5, §6, §8</span></div>
+  <h2 class="sm">Obtenha N, w — e mostre que o estado de membrana é exato</h2>
+  <div class="body two">
+    <div>
+      <p class="stp"><span class="n">1</span> Por simetria \(u_\alpha=0\), \(w=\)const, e
+      \(b_{\alpha\beta}=-a_{\alpha\beta}/R\):</p>
+      <div class="eq" style="margin:10px 0"><div class="scroll">$$ \gamma_{\alpha\beta}=\frac{a_{\alpha\beta}w}{R},\qquad \gamma^{\lambda}_{\lambda}=\frac{2w}{R} $$</div></div>
+      <p class="stp"><span class="n">2</span> Lei constitutiva (28):</p>
+      <div class="eq" style="margin:10px 0"><div class="scroll">$$ N^{\alpha\beta}=\frac{Eh}{1-\nu}\frac{w}{R}\,a^{\alpha\beta} $$</div></div>
+    </div>
+    <div>
+      <p class="stp"><span class="n">3</span> Equilíbrio normal (33), com M ≡ 0:</p>
+      <div class="eq" style="margin:10px 0"><div class="scroll">$$ -\frac{2N}{R}+p=0 $$</div></div>
+      <div class="ans">
+        <span class="lbl">Resposta</span>
+        <div class="eq" style="margin:8px 0"><div class="scroll">$$ N=\frac{pR}{2},\qquad \sigma=\frac{pR}{2h},\qquad w=\frac{pR^{2}(1-\nu)}{2Eh} $$</div></div>
+      </div>
+      <p class="chk"><b>Confira.</b> σ = pR/2h é <em>metade</em> da tensão circunferencial de um
+      cilindro de mesmo raio e espessura — por isso tampos esféricos são mais eficientes. E o estado
+      é de membrana <strong>exato</strong>: w constante e u<sub>α</sub> = 0 dão φ<sub>α</sub> = 0 e
+      portanto ρ<sub>αβ</sub> ≡ 0. Nenhuma flexão — enquanto não houver borda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 48 E4 -->
+<section class="slide" data-sec="§11 Exercícios" data-t="E4 · Placa circular">
+  <div class="rule"></div>
+  <div class="exhead"><span class="exid">E4</span><span class="eyebrow">Placa circular engastada · ver §6, §8</span></div>
+  <h2 class="sm">Faça b<sub>αβ</sub> = 0 e veja a teoria virar Kirchhoff</h2>
+  <div class="body two">
+    <div>
+      <p class="stp"><span class="n">1</span> Com b = 0: \(\varphi_\alpha=w_{,\alpha}\),
+      \(\rho_{\alpha\beta}=-w_{|\alpha\beta}\), o termo de Sanders some (S = 0) e as equações se
+      fundem em</p>
+      <div class="eq box flexc" style="margin:10px 0"><div class="scroll">$$ D\,\nabla^{4}w=q $$</div></div>
+      <p class="stp"><span class="n">2</span> Solução regular com \(w(a)=w'(a)=0\):</p>
+      <div class="eq" style="margin:10px 0"><div class="scroll">$$ w(r)=\frac{q\,(a^{2}-r^{2})^{2}}{64D} $$</div></div>
+      <p class="stp"><span class="n">3</span> De \(M_r=-D(w''+\nu w'/r)\):</p>
+      <div class="eq" style="margin:10px 0"><div class="scroll">$$ M_r(r)=-\frac{q}{16}\Big[(3+\nu)r^{2}-(1+\nu)a^{2}\Big] $$</div></div>
+    </div>
+    <div>
+      <div class="ans">
+        <span class="lbl">Resposta</span>
+        <div class="eq" style="margin:8px 0"><div class="scroll">$$ w_{\max}=\frac{q a^{4}}{64D},\qquad
+        M_r(0)=\frac{q a^{2}(1+\nu)}{16} $$</div></div>
+        <div class="eq" style="margin:8px 0"><div class="scroll">$$ M_r(a)=-\frac{q a^{2}}{8},\qquad
+        \sigma_{\max}=\frac{3qa^{2}}{4h^{2}} $$</div></div>
+      </div>
+      <p class="chk"><b>Confira.</b> São os três resultados clássicos de Kirchhoff — a teoria de
+      cascas <em>tem</em> que reduzir-se a eles quando b → 0, e reduz. Note que
+      |M<sub>r</sub>(a)| &gt; M<sub>r</sub>(0) para qualquer ν &lt; 1: <strong>a seção crítica de
+      uma placa engastada é o bordo, não o centro</strong> — o mesmo padrão de flexão concentrada no
+      vínculo que reaparece no cilindro de §10.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 49 E5 -->
+<section class="slide" data-sec="§11 Exercícios" data-t="E5 · O termo de Sanders">
+  <div class="rule"></div>
+  <div class="exhead"><span class="exid">E5</span><span class="eyebrow">Quanto vale, de fato, o termo de Sanders? · ver §5.5, §8.2</span></div>
+  <h2 class="sm">Calcule \(S=b^{\lambda}_{\alpha}\varepsilon_{\lambda\beta}M^{\alpha\beta}\) num cilindro</h2>
+  <div class="body two">
+    <div>
+      <p class="stp"><span class="n">1</span> Referencial ortonormal principal, 1 = axial,
+      2 = circunferencial, com \(\varepsilon_{12}=+1\):</p>
+      <div class="eq" style="margin:10px 0"><div class="scroll">$$ b^{\alpha}_{\beta}=\begin{pmatrix}0&0\\0&-1/R\end{pmatrix},\qquad
+      \varepsilon_{\alpha\beta}=\begin{pmatrix}0&1\\-1&0\end{pmatrix} $$</div></div>
+      <p class="stp"><span class="n">2</span> Só λ = α = 2 sobrevive na soma tripla:</p>
+      <div class="eq" style="margin:10px 0"><div class="scroll">$$ S=b^{2}_{2}\,\varepsilon_{21}M^{21}=\Big(-\frac1R\Big)(-1)M^{21} $$</div></div>
+      <div class="ans">
+        <span class="lbl">Resposta</span>
+        <div class="eq big" style="margin:8px 0"><div class="scroll">$$ S=\frac{M^{12}}{R} $$</div></div>
+        <p>O <strong>momento de torção</strong> dividido pelo raio.</p>
+      </div>
+    </div>
+    <div>
+      <p style="font-family:'Archivo';font-size:26px;font-weight:600;margin-bottom:14px">Três
+      leituras que fecham o argumento</p>
+      <ul class="tick" style="font-size:24px">
+        <li><strong>Some onde deve.</strong> Placa: b = 0 ⇒ S = 0. Esfera:
+        \(b^{\lambda}_{\alpha}=-\delta^{\lambda}_{\alpha}/R\) ⇒
+        \(S=-\varepsilon_{\alpha\beta}M^{\alpha\beta}/R=0\), porque M é simétrico e ε
+        antissimétrico.</li>
+        <li><strong>É a torção que o aciona.</strong> Sem momento torsor, a correção não altera
+        nada — coerente com o resíduo de Love ter aparecido justamente em ρ₁₂.</li>
+        <li><strong>É pequeno.</strong> \(\tfrac12\varepsilon^{\mu\alpha}S_{|\mu}\sim M/(RL)\)
+        contra \(N^{\alpha\beta}{}_{|\beta}\sim N/L\); a razão é
+        \(M/(RN)=O(h/R)\) — exatamente a ordem que H5 já descarta.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 50 E6 -->
+<section class="slide" data-sec="§11 Exercícios" data-t="E6 · Dimensionamento">
+  <div class="rule"></div>
+  <div class="exhead"><span class="exid">E6</span><span class="eyebrow">Dimensionamento de um tubo de aço engastado · ver §9.2, §10</span></div>
+  <h2 class="sm">R = 500 mm · h = 8 mm · p = 2 MPa · ν = 0,3</h2>
+  <div class="body two b">
+    <div class="tw" style="border-bottom:2px solid var(--rule)">
+      <table>
+        <thead><tr><th>Grandeza</th><th>Expressão</th><th class="num-col">Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Tensão circunferencial</td><td class="sym">σ<sub>θ</sub> = pR/h</td><td class="sym num-col">125 MPa</td></tr>
+          <tr><td>Dilatação radial livre</td><td class="sym">w<sub>∞</sub> = pR²/(Eh)</td><td class="sym num-col">0,298 mm</td></tr>
+          <tr><td>Camada limite</td><td class="sym">ℓ = 0,778 √(Rh)</td><td class="sym num-col">49,2 mm</td></tr>
+          <tr><td>Alcance da flexão</td><td class="sym">≈ 3ℓ</td><td class="sym num-col">148 mm</td></tr>
+          <tr><td>Momento no engaste</td><td class="sym">0,303 pRh</td><td class="sym num-col">2 421 N·mm/mm</td></tr>
+          <tr><td>Tensão axial de flexão</td><td class="sym">6|M|/h²</td><td class="sym num-col">227 MPa</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="ans">
+        <span class="lbl">Resposta</span>
+        <p><strong>227 MPa</strong> de flexão contra <strong>125 MPa</strong> de membrana — razão
+        1,82, como previsto pela eq. (40). Dimensionar só pela membrana
+        <strong>subestima a tensão em cerca de 82 %</strong> numa faixa de ~15 cm junto ao
+        engaste.</p>
+      </div>
+      <p class="chk"><b>Confira.</b> Repare no que <em>não</em> mudou: a razão 1,82 independe de
+      h/R, de p e do material. O que h/R controla é a <em>largura</em> da faixa afetada — aqui
+      148 mm, ou 30 % do raio. Duplique a espessura e a faixa cresce por √2, mas o pico relativo
+      continua o mesmo. É por isso que normas de vasos de pressão tratam descontinuidades
+      geométricas com regras próprias, e não pela fórmula de membrana.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 51 SÍNTESE -->
+<section class="slide" data-sec="Síntese" data-t="Cada hipótese, seu preço">
+  <div class="rule"></div><span class="eyebrow">Síntese</span>
+  <h2>Cada hipótese, sua equação, seu preço</h2>
+  <div class="body">
+    <div class="tw">
+      <table>
+        <thead><tr><th>Hipótese</th><th>Onde entra</th><th>O que compra</th><th>O que custa</th></tr></thead>
+        <tbody>
+          <tr><td class="sym">H1 · h/R, h/L ≪ 1</td><td>Todo o desenvolvimento</td><td>Separação membrana / camada limite</td><td>Falha na faixa ~h junto a bordas livres</td></tr>
+          <tr><td class="sym">H2 · Kirchhoff</td><td>eq. (17), (18)</td><td>3 incógnitas em vez de 5</td><td>Rigidez superestimada; Q vira reativo</td></tr>
+          <tr><td class="sym">H3 · ε₃₃ = 0</td><td>eq. (17)</td><td>Deformação linear em ζ</td><td>Espessura constante por hipótese</td></tr>
+          <tr><td class="sym">H4 · σ³³ = 0</td><td>eq. (26)–(28)</td><td>Módulo E/(1−ν²)</td><td>Contradiz H3 — erro O(h/R)</td></tr>
+          <tr><td class="sym">H5 · μ ≈ δ</td><td>eq. (25), (30)</td><td>Energia desacoplada N–ρ</td><td>Define a precisão-teto: O(h/R)</td></tr>
+          <tr><td class="sym">H6 · linearidade</td><td>eq. (16), (24), (33)</td><td>Superposição, problemas fechados</td><td>Sem flambagem nem imperfeições</td></tr>
+          <tr><td class="sym">Correção de Sanders</td><td>eq. (24), termo S em (33)</td><td>ρ = 0 exato no rígido; equilíbrio global exato; dualidade estático-geométrica</td><td>Nada — é da ordem do erro já admitido em H5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 52 FIM -->
+<section class="slide" data-sec="Fim" data-t="Fim e referências">
+  <div class="rule"></div><span class="eyebrow">Para levar</span>
+  <h2>Três frases</h2>
+  <div class="body two a">
+    <div>
+      <ul class="tick" style="font-size:29px">
+        <li>Uma casca é uma superfície com <strong>duas rigidezes</strong>, separadas por cinco
+        ordens de grandeza. Ela resiste por membrana sempre que pode.</li>
+        <li>A flexão aparece só onde a membrana é <strong>impedida</strong>, e decai em
+        <strong>√(Rh)</strong>. Ignorá-la subestima a tensão de borda em ~80 %.</li>
+        <li>A correção de Sanders custa nada e compra <strong>consistência exata</strong>: ρ = 0 no
+        movimento rígido, equilíbrio global identicamente satisfeito, dualidade estático-geométrica.</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)">Referências</p>
+      <p style="font-size:23px;line-height:1.6">
+      J. L. Sanders Jr., <em>An improved first-approximation theory for thin shells</em>, NASA TR-24 (1959)<br>
+      W. T. Koiter, <em>A consistent first approximation in the general theory of thin elastic shells</em>, IUTAM Delft (1960)<br>
+      B. Budiansky &amp; J. L. Sanders Jr., <em>On the "best" first-order linear shell theory</em> (1963)<br>
+      A. E. Green &amp; W. Zerna, <em>Theoretical Elasticity</em><br>
+      P. M. Naghdi, <em>The Theory of Shells and Plates</em>, Handbuch der Physik VIa/2<br>
+      W. T. Koiter, <em>Over de stabiliteit van het elastisch evenwicht</em> (1945)</p>
+      <p style="font-size:20px;color:var(--ink-3);margin-top:22px">Convenção: a₃ exterior,
+      b<sub>αβ</sub> = −a₃,<sub>α</sub>·a<sub>β</sub>. Ao comparar com outra fonte, calibre primeiro
+      o sinal de b<sub>αβ</sub> num caso conhecido.</p>
+    </div>
+  </div>
+</section>
+
+<div id="bar">
+  <span class="sec" id="bsec">—</span>
+  <span class="spacer"></span>
+  <span id="btitle"></span>
+  <span class="spacer"></span>
+  <span class="idx"><b id="bnum">1</b> / <span id="btot">52</span></span>
+  <div id="prog"></div>
+</div>
+<div id="deckname">Koiter–Sanders</div>
+</div></div>
+
+<div id="ov" role="dialog" aria-label="Índice de slides" aria-modal="true">
+  <h3>Índice — clique para ir, Esc para fechar</h3>
+  <div class="grid" id="ovgrid"></div>
+</div>
+<div id="help">← → navegar · O índice · F tela cheia</div>
+
+<script>
+
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs, style) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (style) for (var s in style) e.style[s] = style[s];
+    return e;
+  }
+  function poly(pts) { return pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "); }
+  function fmt(v, d) {
+    if (v === 0) return "0";
+    var a = Math.abs(v);
+    if (a >= 1e4 || a < 1e-3) return v.toExponential(0).replace("e+", "e").replace(".", ",");
+    return v.toFixed(d === undefined ? 2 : d).replace(".", ",");
+  }
+
+  /* =====================================================================
+     FIG. 1 — superfície média parametrizada
+     ===================================================================== */
+  function buildSurface(_id) {
+    var svg = document.getElementById(_id);
+    if (!svg) return;
+    function zf(x, y) { return 62 * Math.exp(-(Math.pow(x / 135, 2) + Math.pow(y / 95, 2))); }
+    function surf(u, v) { var x = u * 270 - 135, y = v * 230 - 115; return [x, y, zf(x, y)]; }
+    function pr(p) { return [p[0] * 0.92 - p[1] * 0.54 + 340, p[0] * 0.30 + p[1] * 0.27 - p[2] * 0.95 + 210]; }
+
+    var g = el("g");
+    var NS_ = 44, i, j, pts;
+    // linhas coordenadas
+    for (i = 0; i < 9; i++) {
+      pts = []; for (j = 0; j <= NS_; j++) pts.push(pr(surf(i / 8, j / NS_)));
+      g.appendChild(el("polyline", { points: poly(pts), fill: "none", "stroke-width": 1 },
+        { stroke: "var(--ink-3)", opacity: 0.55 }));
+    }
+    for (i = 0; i < 8; i++) {
+      pts = []; for (j = 0; j <= NS_; j++) pts.push(pr(surf(j / NS_, i / 7)));
+      g.appendChild(el("polyline", { points: poly(pts), fill: "none", "stroke-width": 1 },
+        { stroke: "var(--ink-3)", opacity: 0.4 }));
+    }
+    // contorno
+    var b = [];
+    for (i = 0; i <= NS_; i++) b.push(pr(surf(i / NS_, 0)));
+    for (j = 1; j <= NS_; j++) b.push(pr(surf(1, j / NS_)));
+    for (i = NS_ - 1; i >= 0; i--) b.push(pr(surf(i / NS_, 1)));
+    for (j = NS_ - 1; j >= 0; j--) b.push(pr(surf(0, j / NS_)));
+    g.appendChild(el("polyline", { points: poly(b), fill: "none", "stroke-width": 1.8 },
+      { stroke: "var(--ink)", opacity: 0.8 }));
+
+    // ponto P e base local
+    var u0 = 0.44, v0 = 0.42, e = 1e-5;
+    var P3 = surf(u0, v0), P = pr(P3);
+    function der(du, dv) {
+      var p1 = surf(u0 + du, v0 + dv), p0 = surf(u0 - du, v0 - dv);
+      return [(p1[0] - p0[0]), (p1[1] - p0[1]), (p1[2] - p0[2])];
+    }
+    var a1 = der(e, 0), a2 = der(0, e);
+    var a3 = [a1[1] * a2[2] - a1[2] * a2[1], a1[2] * a2[0] - a1[0] * a2[2], a1[0] * a2[1] - a1[1] * a2[0]];
+    function tip(v, L) {
+      var n = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+      return pr([P3[0] + v[0] * L / n, P3[1] + v[1] * L / n, P3[2] + v[2] * L / n]);
+    }
+    var T1 = tip(a1, 92), T2 = tip(a2, 88), T3 = tip(a3, 86);
+
+    var defs = el("defs");
+    ["m1|var(--mem)", "m2|var(--flex)", "m3|var(--geo)", "m4|var(--ink-3)"].forEach(function (spec) {
+      var p = spec.split("|");
+      var mk = el("marker", { id: "s" + p[0], viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6.5, markerHeight: 6.5, orient: "auto-start-reverse" });
+      mk.appendChild(el("path", { d: "M 0 0 L 10 5 L 0 10 z" }, { fill: p[1] }));
+      defs.appendChild(mk);
+    });
+    g.appendChild(defs);
+
+    // vetor posição
+    var O = [40, 362];
+    g.appendChild(el("line", { x1: O[0], y1: O[1], x2: P[0], y2: P[1], "stroke-width": 1.4, "marker-end": "url(#sm4)" },
+      { stroke: "var(--ink-3)", strokeDasharray: "5 4" }));
+    g.appendChild(el("circle", { cx: O[0], cy: O[1], r: 3 }, { fill: "var(--ink-3)" }));
+
+    function arrow(T, color, mid) {
+      g.appendChild(el("line", { x1: P[0], y1: P[1], x2: T[0], y2: T[1], "stroke-width": 2.4, "marker-end": "url(#" + mid + ")" }, { stroke: color }));
+    }
+    arrow(T1, "var(--mem)", "sm1");
+    arrow(T2, "var(--flex)", "sm2");
+    arrow(T3, "var(--geo)", "sm3");
+    g.appendChild(el("circle", { cx: P[0], cy: P[1], r: 3.6 }, { fill: "var(--ink)" }));
+
+    function txt(x, y, s, color, size, anchor, weight) {
+      var t = el("text", { x: x, y: y, "font-size": size || 12, "text-anchor": anchor || "start" },
+        { fill: color, fontFamily: '"IBM Plex Mono", monospace', fontWeight: weight || 400 });
+      t.textContent = s; g.appendChild(t);
+    }
+    txt(T1[0] + 7, T1[1] + 5, "a₁ = ∂r/∂θ¹", "var(--mem)", 12);
+    txt(T2[0] - 8, T2[1] - 7, "a₂ = ∂r/∂θ²", "var(--flex)", 12, "end");
+    txt(T3[0] + 8, T3[1] + 4, "a₃  (normal unitária)", "var(--geo)", 12);
+    txt(P[0] + 10, P[1] + 36, "P(θ¹, θ²)", "var(--ink)", 12, "start", 600);
+    txt(O[0] + 10, O[1] + 14, "origem", "var(--ink-3)", 11);
+    txt(160, 300, "r(θ¹, θ²)", "var(--ink-3)", 12);
+    txt(548, 232, "θ¹ = const", "var(--ink-3)", 11);
+    txt(120, 178, "θ² = const", "var(--ink-3)", 11);
+    txt(16, 26, "SUPERFÍCIE MÉDIA  S", "var(--ink)", 12, "start", 600);
+    svg.appendChild(g);
+  }
+
+  /* =====================================================================
+     FIG. 2 — seção pela espessura
+     ===================================================================== */
+  function buildThicknessFig(_id) {
+    var svg = document.getElementById(_id);
+    if (!svg) return;
+    var H = 40;
+    function mid(t) { return [40 + t * 600, 176 - 78 * Math.sin(0.95 * Math.PI * t + 0.18) - 26 * t]; }
+    function nrm(t) {
+      var e = 1e-4, p1 = mid(t + e), p0 = mid(t - e);
+      var tx = p1[0] - p0[0], ty = p1[1] - p0[1], L = Math.hypot(tx, ty);
+      return [ty / L, -tx / L];
+    }
+    var g = el("g"), i, t, m, n, M = [], T = [], B = [];
+    for (i = 0; i <= 90; i++) {
+      t = i / 90; m = mid(t); n = nrm(t);
+      M.push(m); T.push([m[0] + n[0] * H / 2, m[1] + n[1] * H / 2]); B.push([m[0] - n[0] * H / 2, m[1] - n[1] * H / 2]);
+    }
+    var face = el("polygon", { points: poly(T.concat(B.slice().reverse())), "stroke-width": 0 },
+      { fill: "var(--mem)", opacity: 0.07 });
+    g.appendChild(face);
+    g.appendChild(el("polyline", { points: poly(T), fill: "none", "stroke-width": 1.8 }, { stroke: "var(--ink)" }));
+    g.appendChild(el("polyline", { points: poly(B), fill: "none", "stroke-width": 1.8 }, { stroke: "var(--ink)" }));
+    g.appendChild(el("polyline", { points: poly(M), fill: "none", "stroke-width": 1.8 },
+      { stroke: "var(--mem)", strokeDasharray: "7 4" }));
+    [0.06, 0.18, 0.30, 0.42, 0.66, 0.78, 0.90].forEach(function (tt) {
+      var mm = mid(tt), nn = nrm(tt);
+      g.appendChild(el("line", {
+        x1: mm[0] - nn[0] * H / 2, y1: mm[1] - nn[1] * H / 2,
+        x2: mm[0] + nn[0] * H / 2, y2: mm[1] + nn[1] * H / 2, "stroke-width": 1
+      }, { stroke: "var(--ink-3)", opacity: 0.65 }));
+    });
+    var defs = el("defs");
+    var mk = el("marker", { id: "tk", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" });
+    mk.appendChild(el("path", { d: "M 0 0 L 10 5 L 0 10 z" }, { fill: "var(--geo)" }));
+    defs.appendChild(mk); g.appendChild(defs);
+
+    var tf = 0.54, mf = mid(tf), nf = nrm(tf);
+    g.appendChild(el("line", {
+      x1: mf[0] - nf[0] * H / 2, y1: mf[1] - nf[1] * H / 2,
+      x2: mf[0] + nf[0] * H * 0.95, y2: mf[1] + nf[1] * H * 0.95, "stroke-width": 2.4, "marker-end": "url(#tk)"
+    }, { stroke: "var(--geo)" }));
+    g.appendChild(el("circle", { cx: mf[0], cy: mf[1], r: 3.2 }, { fill: "var(--mem)" }));
+
+    // cota da espessura
+    var xd = 662, yA = mid(0.99)[1] - H / 2, yB = mid(0.99)[1] + H / 2;
+    g.appendChild(el("line", { x1: xd, y1: yA, x2: xd, y2: yB, "stroke-width": 1 }, { stroke: "var(--ink-2)" }));
+    g.appendChild(el("line", { x1: xd - 5, y1: yA, x2: xd + 5, y2: yA, "stroke-width": 1 }, { stroke: "var(--ink-2)" }));
+    g.appendChild(el("line", { x1: xd - 5, y1: yB, x2: xd + 5, y2: yB, "stroke-width": 1 }, { stroke: "var(--ink-2)" }));
+
+    function txt(x, y, s, color, size, anchor, weight) {
+      var e2 = el("text", { x: x, y: y, "font-size": size || 11, "text-anchor": anchor || "start" },
+        { fill: color, fontFamily: '"IBM Plex Mono", monospace', fontWeight: weight || 400 });
+      e2.textContent = s; g.appendChild(e2);
+    }
+    txt(mf[0] + 10, mf[1] - 34, "ζ", "var(--geo)", 13, "start", 600);
+    txt(mf[0] + 10, mf[1] - 18, "fibra material", "var(--geo)", 10.5);
+    // rótulo da superfície média, com linha de chamada
+    var lm = mid(0.70);
+    g.appendChild(el("line", { x1: 455, y1: 172, x2: lm[0], y2: lm[1] + 3, "stroke-width": 1 },
+      { stroke: "var(--mem)", opacity: 0.7 }));
+    txt(430, 182, "ζ = 0 · superfície média", "var(--mem)", 11, "start");
+    txt(xd + 9, (yA + yB) / 2 + 4, "h", "var(--ink-2)", 12, "start", 600);
+    txt(250, 56, "face externa   ζ = +h/2", "var(--ink)", 11, "middle");
+    txt(250, 176, "face interna   ζ = −h/2", "var(--ink)", 11, "middle");
+    txt(16, 20, "SEÇÃO PELA ESPESSURA", "var(--ink)", 12, "start", 600);
+    svg.appendChild(g);
+  }
+
+  /* =====================================================================
+     Motor de gráficos
+     ===================================================================== */
+  var W = 700, HH = 340;
+  function plot(cfg) {
+    var svg = document.getElementById(cfg.id);
+    if (!svg) return;
+    var pad = cfg.pad || { l: 62, r: 22, t: 18, b: 46 };
+    svg.setAttribute("viewBox", "0 0 " + W + " " + HH);
+    var pw = W - pad.l - pad.r, ph = HH - pad.t - pad.b;
+    var xd = cfg.xDomain, yd = cfg.yDomain;
+    function sx(v) {
+      var a = cfg.xLog ? Math.log10(v) : v, lo = cfg.xLog ? Math.log10(xd[0]) : xd[0], hi = cfg.xLog ? Math.log10(xd[1]) : xd[1];
+      return pad.l + (a - lo) / (hi - lo) * pw;
+    }
+    function sy(v) {
+      var a = cfg.yLog ? Math.log10(v) : v, lo = cfg.yLog ? Math.log10(yd[0]) : yd[0], hi = cfg.yLog ? Math.log10(yd[1]) : yd[1];
+      return pad.t + ph - (a - lo) / (hi - lo) * ph;
+    }
+    var g = el("g");
+    var cid = cfg.id + "-clip";
+    var defs = el("defs");
+    var cp = el("clipPath", { id: cid });
+    cp.appendChild(el("rect", { x: pad.l, y: pad.t, width: pw, height: ph }));
+    defs.appendChild(cp); g.appendChild(defs);
+
+    // grade + eixos
+    cfg.yTicks.forEach(function (v) {
+      g.appendChild(el("line", { x1: pad.l, y1: sy(v), x2: pad.l + pw, y2: sy(v), "stroke-width": 1 },
+        { stroke: "var(--grid-line)" }));
+      var t = el("text", { x: pad.l - 9, y: sy(v) + 4, "font-size": 10.5, "text-anchor": "end" },
+        { fill: "var(--ink-3)", fontFamily: '"IBM Plex Mono", monospace' });
+      t.textContent = cfg.fmtY ? cfg.fmtY(v) : fmt(v); g.appendChild(t);
+    });
+    cfg.xTicks.forEach(function (v) {
+      g.appendChild(el("line", { x1: sx(v), y1: pad.t, x2: sx(v), y2: pad.t + ph, "stroke-width": 1 },
+        { stroke: "var(--grid-line)", opacity: 0.6 }));
+      var t = el("text", { x: sx(v), y: pad.t + ph + 18, "font-size": 10.5, "text-anchor": "middle" },
+        { fill: "var(--ink-3)", fontFamily: '"IBM Plex Mono", monospace' });
+      t.textContent = cfg.fmtX ? cfg.fmtX(v) : fmt(v); g.appendChild(t);
+    });
+    g.appendChild(el("line", { x1: pad.l, y1: pad.t, x2: pad.l, y2: pad.t + ph, "stroke-width": 1.2 }, { stroke: "var(--ink-3)" }));
+    g.appendChild(el("line", { x1: pad.l, y1: pad.t + ph, x2: pad.l + pw, y2: pad.t + ph, "stroke-width": 1.2 }, { stroke: "var(--ink-3)" }));
+
+    (cfg.refs || []).forEach(function (r) {
+      var isY = r.y !== undefined;
+      var a = isY ? sy(r.y) : sx(r.x);
+      var box = isY
+        ? { x1: pad.l, y1: a, x2: pad.l + pw, y2: a, "stroke-width": 1.3 }
+        : { x1: a, y1: pad.t, x2: a, y2: pad.t + ph, "stroke-width": 1.3 };
+      g.appendChild(el("line", box, { stroke: "var(--ink-2)", strokeDasharray: "6 4", opacity: 0.7 }));
+      if (r.label) {
+        var t = el("text", {
+          x: isY ? pad.l + 7 : a + 5,
+          y: isY ? a - 7 : pad.t + 13,
+          "font-size": 10.5, "text-anchor": "start"
+        }, { fill: "var(--ink-2)", fontFamily: '"IBM Plex Mono", monospace' });
+        t.textContent = r.label; g.appendChild(t);
+      }
+    });
+
+    // séries
+    var gs = el("g", { "clip-path": "url(#" + cid + ")" });
+    cfg.series.forEach(function (s) {
+      var pts = s.pts.map(function (p) { return [sx(p[0]), sy(p[1])]; });
+      gs.appendChild(el("polyline", { points: poly(pts), fill: "none", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" },
+        { stroke: s.color }));
+    });
+    g.appendChild(gs);
+
+    (cfg.marks || []).forEach(function (m) {
+      g.appendChild(el("circle", { cx: sx(m.x), cy: sy(m.y), r: 5.4, "stroke-width": 2 },
+        { fill: "var(--surface)", stroke: m.color }));
+      var t = el("text", { x: sx(m.x) + (m.dx || 9), y: sy(m.y) + (m.dy || -9), "font-size": 10.5, "text-anchor": m.anchor || "start" },
+        { fill: m.color, fontFamily: '"IBM Plex Mono", monospace', fontWeight: 500 });
+      t.textContent = m.label; g.appendChild(t);
+    });
+
+    (cfg.labels || []).forEach(function (L) {
+      var t = el("text", { x: sx(L.x), y: sy(L.y) + (L.dy || 0), "font-size": 11, "text-anchor": L.anchor || "start" },
+        { fill: L.color, fontFamily: '"IBM Plex Mono", monospace', fontWeight: 500 });
+      t.textContent = L.text; g.appendChild(t);
+    });
+
+    // rótulos de eixo
+    var ax = el("text", { x: pad.l + pw / 2, y: HH - 8, "font-size": 11, "text-anchor": "middle" },
+      { fill: "var(--ink-2)", fontFamily: '"IBM Plex Mono", monospace' });
+    ax.textContent = cfg.xLabel; g.appendChild(ax);
+    var ay = el("text", { x: 14, y: pad.t + ph / 2, "font-size": 11, "text-anchor": "middle", transform: "rotate(-90 14 " + (pad.t + ph / 2) + ")" },
+      { fill: "var(--ink-2)", fontFamily: '"IBM Plex Mono", monospace' });
+    ay.textContent = cfg.yLabel; g.appendChild(ay);
+
+    svg.appendChild(g);
+
+    // legenda
+    if (cfg.legendId) {
+      var lg = document.getElementById(cfg.legendId);
+      if (lg && cfg.series.length > 1) {
+        cfg.series.forEach(function (s) {
+          var sp = document.createElement("span");
+          var i2 = document.createElement("i"); i2.style.background = s.color;
+          sp.appendChild(i2); sp.appendChild(document.createTextNode(s.name));
+          lg.appendChild(sp);
+        });
+      }
+    }
+
+    // camada de hover
+    var byY = cfg.hoverAxis === "y";
+    var holder = svg.parentNode;
+    var tip = document.createElement("div"); tip.className = "tip"; holder.appendChild(tip);
+    var cross = el("line", byY
+      ? { x1: pad.l, y1: 0, x2: pad.l + pw, y2: 0, "stroke-width": 1 }
+      : { x1: 0, y1: pad.t, x2: 0, y2: pad.t + ph, "stroke-width": 1 },
+      { stroke: "var(--ink-2)", opacity: 0 });
+    g.appendChild(cross);
+    var dots = cfg.series.map(function (s) {
+      var c = el("circle", { r: 4.5, cx: -99, cy: -99, "stroke-width": 2 }, { fill: "var(--surface)", stroke: s.color, opacity: 0 });
+      g.appendChild(c); return c;
+    });
+    var hit = el("rect", { x: pad.l, y: pad.t, width: pw, height: ph, fill: "transparent" }, { cursor: "crosshair" });
+    g.appendChild(hit);
+
+    function move(ev) {
+      var r = svg.getBoundingClientRect();
+      var cx = (ev.clientX - r.left) / r.width * W;
+      var cy = (ev.clientY - r.top) / r.height * HH;
+      var anchor = null, rows = [];
+      cfg.series.forEach(function (s, k) {
+        var bi = 0, bd = Infinity, i, d;
+        for (i = 0; i < s.pts.length; i++) {
+          d = byY ? Math.abs(sy(s.pts[i][1]) - cy) : Math.abs(sx(s.pts[i][0]) - cx);
+          if (d < bd) { bd = d; bi = i; }
+        }
+        var p = s.pts[bi];
+        dots[k].setAttribute("cx", sx(p[0])); dots[k].setAttribute("cy", sy(p[1]));
+        dots[k].style.opacity = 1;
+        if (anchor === null) anchor = byY ? p[1] : p[0];
+        rows.push({ name: s.name, color: s.color, v: byY ? p[0] : p[1] });
+      });
+      if (byY) { cross.setAttribute("y1", sy(anchor)); cross.setAttribute("y2", sy(anchor)); }
+      else { cross.setAttribute("x1", sx(anchor)); cross.setAttribute("x2", sx(anchor)); }
+      cross.style.opacity = 0.4;
+      var html = "<b>" + (cfg.tipX ? cfg.tipX(anchor) : fmt(anchor)) + "</b>";
+      rows.forEach(function (r2) {
+        html += '<br><span style="display:inline-block;width:9px;height:3px;vertical-align:middle;background:' +
+          r2.color + ';margin-right:5px"></span>' + (cfg.tipY ? cfg.tipY(r2.v) : fmt(r2.v));
+      });
+      tip.innerHTML = html;
+      tip.style.opacity = 1;
+      var hb = holder.getBoundingClientRect();
+      var px = ((byY ? pad.l + pw * 0.55 : sx(anchor)) / W) * hb.width;
+      tip.style.left = Math.min(Math.max(px + 12, 0), Math.max(0, hb.width - tip.offsetWidth - 4)) + "px";
+      tip.style.top = (byY ? Math.min(Math.max((sy(anchor) / HH) * hb.height - 14, 0), hb.height - 60) : 10) + "px";
+    }
+    hit.addEventListener("mousemove", move);
+    hit.addEventListener("mouseleave", function () {
+      tip.style.opacity = 0; cross.style.opacity = 0;
+      dots.forEach(function (d) { d.style.opacity = 0; });
+    });
+  }
+
+  /* ---------------- dados dos gráficos ---------------- */
+  var C1 = "var(--mem)", C2 = "var(--flex)", C3 = "var(--geo)";
+
+  function charts() {
+    // --- 1. tensão através da espessura ---
+    var memS = [], flexS = [], totS = [], SB = 1.4;
+    for (var i = 0; i <= 100; i++) {
+      var z = -0.5 + i / 100;
+      memS.push([1, z]); flexS.push([2 * SB * z, z]); totS.push([1 + 2 * SB * z, z]);
+    }
+    plot({
+      id: "d-thickness", legendId: "dlg-thk", hoverAxis: "y",
+      xDomain: [-1.0, 2.6], yDomain: [-0.5, 0.5],
+      xTicks: [-1, 0, 1, 2], yTicks: [-0.5, -0.25, 0, 0.25, 0.5],
+      xLabel: "σ  (unidades de N/h)", yLabel: "ζ / h",
+      fmtY: function (v) { return fmt(v, 2); }, fmtX: function (v) { return fmt(v, 0); },
+      tipX: function (v) { return "ζ/h = " + fmt(v, 3); }, tipY: function (v) { return "σ = " + fmt(v, 2) + " N/h"; },
+      refs: [{ x: 0 }],
+      series: [
+        { name: "membrana  N/h", color: C1, pts: memS },
+        { name: "flexão  12Mζ/h³", color: C2, pts: flexS },
+        { name: "total", color: C3, pts: totS }
+      ],
+      labels: [
+        { x: 2.42, y: 0.5, dy: 16, text: "σ máx na face externa", color: C3, anchor: "end" }
+      ]
+    });
+
+    // --- 2. cruzamento flexão / membrana ---
+    var nu = 0.3, kk = 12 * (1 - nu * nu);
+    function ratio(n, Rh) { return Math.pow(n, 4) / (kk * Rh * Rh); }
+    var sers = [], marks = [];
+    [[20, C1], [100, C2], [500, C3]].forEach(function (d) {
+      var p = [];
+      for (var n = 2; n <= 100; n += 0.5) p.push([n, ratio(n, d[0])]);
+      sers.push({ name: "R/h = " + d[0], color: d[1], pts: p });
+      var ns = Math.pow(kk, 0.25) * Math.sqrt(d[0]);
+      marks.push({ x: ns, y: 1, label: "n* = " + fmt(ns, 1), color: d[1], dx: -8, dy: -12, anchor: "end" });
+    });
+    plot({
+      id: "d-crossover", legendId: "dlg-cross",
+      xLog: true, yLog: true,
+      xDomain: [2, 100], yDomain: [1e-6, 1e2],
+      xTicks: [2, 5, 10, 20, 50, 100], yTicks: [1e-6, 1e-4, 1e-2, 1, 1e2],
+      fmtX: function (v) { return String(v); },
+      fmtY: function (v) { return v === 1 ? "1" : "10" + String(Math.round(Math.log10(v))).replace("-", "⁻").replace(/[0-9]/g, function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]; }); },
+      xLabel: "n  (número de ondas circunferenciais)", yLabel: "U flexão / U membrana",
+      tipX: function (v) { return "n = " + fmt(v, 0); },
+      tipY: function (v) { return v.toExponential(1).replace(".", ","); },
+      refs: [{ y: 1, label: "flexão = membrana" }],
+      series: sers, marks: marks
+    });
+
+    // --- 3. camada limite universal ---
+    var wS = [], sS = [], K = Math.sqrt(3) / Math.sqrt(1 - 0.09);
+    for (var x = 0; x <= 6.001; x += 0.02) {
+      var e2 = Math.exp(-x);
+      wS.push([x, 1 - e2 * (Math.cos(x) + Math.sin(x))]);
+      sS.push([x, -K * e2 * (Math.cos(x) - Math.sin(x))]);
+    }
+    plot({
+      id: "d-bl", legendId: "dlg-bl",
+      xDomain: [0, 6], yDomain: [-2, 1.25],
+      xTicks: [0, 1, 2, 3, 4, 5, 6], yTicks: [-2, -1.5, -1, -0.5, 0, 0.5, 1],
+      fmtY: function (v) { return fmt(v, 1); }, fmtX: function (v) { return String(v); },
+      xLabel: "x / ℓ     (ℓ = 1/β ≈ 0,78 √(Rh))", yLabel: "valor adimensional",
+      tipX: function (v) { return "x/ℓ = " + fmt(v, 2); }, tipY: function (v) { return fmt(v, 3); },
+      refs: [{ y: 0 }, { y: 1, label: "valor de membrana" }],
+      series: [
+        { name: "w / w∞   (deslocamento radial)", color: C1, pts: wS },
+        { name: "σx flexão / σθ membrana", color: C2, pts: sS }
+      ],
+      marks: [
+        { x: 0, y: -K, label: "−1,82 no engaste", color: C2, dx: 14, dy: 6 },
+        { x: Math.PI / 4, y: 0, label: "troca de sinal em πℓ/4", color: C2, dx: 12, dy: 20 }
+      ]
+    });
+
+    // --- 4. extensão física da camada limite ---
+    var s4 = [];
+    [[20, C1], [100, C2], [500, C3]].forEach(function (d) {
+      var bR = Math.pow(3 * (1 - 0.09), 0.25) * Math.sqrt(d[0]); // β·R
+      var p = [];
+      for (var xr = 0; xr <= 0.8001; xr += 0.002) {
+        var b2 = bR * xr, e3 = Math.exp(-b2);
+        p.push([xr, 1 - e3 * (Math.cos(b2) + Math.sin(b2))]);
+      }
+      s4.push({ name: "R/h = " + d[0], color: d[1], pts: p });
+    });
+    plot({
+      id: "d-w", legendId: "dlg-w",
+      xDomain: [0, 0.8], yDomain: [0, 1.25],
+      xTicks: [0, 0.2, 0.4, 0.6, 0.8], yTicks: [0, 0.25, 0.5, 0.75, 1, 1.25],
+      fmtX: function (v) { return fmt(v, 1); }, fmtY: function (v) { return fmt(v, 2); },
+      xLabel: "x / R     (distância ao engaste, em raios)", yLabel: "w / w∞",
+      tipX: function (v) { return "x/R = " + fmt(v, 3); }, tipY: function (v) { return fmt(v, 3); },
+      refs: [{ y: 1, label: "solução de membrana" }],
+      series: s4
+    });
+  }
+
+  /* =====================================================================
+     FIG. 3 — Kirchhoff–Love × Reissner–Mindlin (normais calculadas)
+     ===================================================================== */
+  function buildKL(_id) {
+    var svg = document.getElementById(_id);
+    if (!svg) return;
+    var g = el("g");
+    var defs = el("defs");
+    ["k1|var(--ink)", "k2|var(--flex)"].forEach(function (sp) {
+      var q = sp.split("|");
+      var mk = el("marker", { id: q[0], viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" });
+      mk.appendChild(el("path", { d: "M 0 0 L 10 5 L 0 10 z" }, { fill: q[1] }));
+      defs.appendChild(mk);
+    });
+    g.appendChild(defs);
+
+    function curve(x) { return 150 - 58 / (1 + Math.exp(-(x - 140) / 34)); }
+    function slope(x) { var t = Math.exp(-(x - 140) / 34), sg = 1 / (1 + t); return -58 * sg * (1 - sg) / 34; }
+    function txt(x, y, str, color, size, anchor, weight) {
+      var t = el("text", { x: x, y: y, "font-size": size || 11, "text-anchor": anchor || "start" },
+        { fill: color, fontFamily: '"IBM Plex Mono", monospace', fontWeight: weight || 400 });
+      t.textContent = str; g.appendChild(t); return t;
+    }
+    function arc(cx, cy, r, a0, a1, color) {
+      var pts = [], i, a;
+      for (i = 0; i <= 16; i++) { a = a0 + (a1 - a0) * i / 16; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+      g.appendChild(el("polyline", { points: poly(pts), fill: "none", "stroke-width": 1.2 }, { stroke: color }));
+      var am = (a0 + a1) / 2;
+      return [cx + (r + 12) * Math.cos(am), cy + (r + 12) * Math.sin(am)];
+    }
+
+    var x0 = 140, PY0 = curve(x0), m = slope(x0);
+    var L = Math.hypot(1, m);
+    var tv = [1 / L, m / L];                  // tangente
+    var nv = [m / L, -1 / L];                 // normal (para cima na tela)
+    var angN = Math.atan2(nv[1], nv[0]);
+    var angV = -Math.PI / 2;                  // vertical (fibra indeformada)
+    var gam = 14 * Math.PI / 180;
+    var angF = angN - gam;                    // fibra de Mindlin: gira além da normal
+
+    [0, 1].forEach(function (panel) {
+      var ox = panel === 0 ? 26 : 386;
+      var gp = el("g", { transform: "translate(" + ox + ",8)" });
+      var sub = el("g"); gp.appendChild(sub);
+      var save = g; g = sub;
+
+      // linha indeformada
+      g.appendChild(el("line", { x1: 10, y1: 196, x2: 280, y2: 196, "stroke-width": 1 },
+        { stroke: "var(--ink-3)", strokeDasharray: "5 4", opacity: 0.55 }));
+      // superfície média deformada
+      var pts = [], x;
+      for (x = 10; x <= 280.01; x += 2) pts.push([x, curve(x)]);
+      g.appendChild(el("polyline", { points: poly(pts), fill: "none", "stroke-width": 2.2 }, { stroke: "var(--ink)" }));
+      // tangente
+      g.appendChild(el("line", {
+        x1: x0 - tv[0] * 44, y1: PY0 - tv[1] * 44, x2: x0 + tv[0] * 44, y2: PY0 + tv[1] * 44, "stroke-width": 1
+      }, { stroke: "var(--ink-3)" }));
+      // referência vertical (fibra antes da deformação)
+      g.appendChild(el("line", { x1: x0, y1: PY0 - 54, x2: x0, y2: PY0 + 54, "stroke-width": 1 },
+        { stroke: "var(--ink-3)", strokeDasharray: "3 3" }));
+
+      var fa = panel === 0 ? angN : angF;
+      var fv = [Math.cos(fa), Math.sin(fa)];
+      var col = panel === 0 ? "var(--ink)" : "var(--flex)";
+      if (panel === 1) {
+        g.appendChild(el("line", {
+          x1: x0 - nv[0] * 52, y1: PY0 - nv[1] * 52, x2: x0 + nv[0] * 52, y2: PY0 + nv[1] * 52, "stroke-width": 1.2
+        }, { stroke: "var(--ink-3)", strokeDasharray: "4 3" }));
+        txt(x0 - nv[0] * 60 + 6, PY0 - nv[1] * 60 + 4, "normal", "var(--ink-3)", 10, "start");
+      }
+      g.appendChild(el("line", {
+        x1: x0 - fv[0] * 52, y1: PY0 - fv[1] * 52, x2: x0 + fv[0] * 52, y2: PY0 + fv[1] * 52, "stroke-width": 2.6
+      }, { stroke: col }));
+      g.appendChild(el("circle", { cx: x0, cy: PY0, r: 3.2 }, { fill: "var(--ink)" }));
+
+      // ângulo φ entre a vertical e a normal
+      var lp = arc(x0, PY0, 34, angV, angN, "var(--ink-2)");
+      txt(lp[0] - 3, lp[1] + 4, "φ", "var(--ink-2)", 12, "middle", 600);
+
+      if (panel === 0) {
+        // marca de ângulo reto entre tangente e fibra
+        var q = 11;
+        g.appendChild(el("polyline", {
+          points: poly([[x0 + tv[0] * q, PY0 + tv[1] * q],
+                        [x0 + tv[0] * q + nv[0] * q, PY0 + tv[1] * q + nv[1] * q],
+                        [x0 + nv[0] * q, PY0 + nv[1] * q]]),
+          fill: "none", "stroke-width": 1.2
+        }, { stroke: "var(--ink-2)" }));
+        txt(x0 + 30, PY0 + 30, "90° exato", "var(--ink-2)", 10.5);
+      } else {
+        var lg2 = arc(x0, PY0, 52, angN, angF, "var(--flex)");
+        txt(lg2[0], lg2[1] + 4, "γ", "var(--flex)", 12, "middle", 600);
+        txt(x0 + 40, PY0 + 46, "90° − γ", "var(--flex)", 10.5);
+      }
+      g = save;
+      g.appendChild(gp);
+    });
+
+    function txtSub(x, y, pre, sub, post, color) {
+      var t = el("text", { x: x, y: y, "font-size": 11 },
+        { fill: color, fontFamily: '"IBM Plex Mono", monospace' });
+      t.appendChild(document.createTextNode(pre));
+      var a1 = el("tspan", { "font-size": 8.5, dy: 3 }); a1.textContent = sub; t.appendChild(a1);
+      var a2 = el("tspan", { dy: -3 }); a2.textContent = post; t.appendChild(a2);
+      g.appendChild(t);
+    }
+    txt(30, 26, "KIRCHHOFF–LOVE", "var(--ink)", 12, "start", 600);
+    txtSub(30, 42, "reta + normal  ⇒  γ", "α3", " = 0", "var(--ink-2)");
+    txt(390, 26, "REISSNER–MINDLIN", "var(--flex)", 12, "start", 600);
+    txtSub(390, 42, "reta, não normal  ⇒  γ", "α3", " ≠ 0", "var(--ink-2)");
+    txt(30, 240, "a fibra segue a normal da superfície", "var(--ink-3)", 10.5);
+    txt(390, 240, "a fibra \"atrasa\" um ângulo γ", "var(--ink-3)", 10.5);
+    g.appendChild(el("line", { x1: 355, y1: 16, x2: 355, y2: 232, "stroke-width": 1 },
+      { stroke: "var(--ink-3)", opacity: 0.28 }));
+    svg.appendChild(g);
+  }
+
+  function boot() { buildSurface("d-surface"); buildThicknessFig("d-thickfig"); buildKL("d-kl"); charts(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var stage = document.getElementById("stage");
+  var fit = document.getElementById("fit");
+  var slides = [].slice.call(document.querySelectorAll(".slide"));
+  var bsec = document.getElementById("bsec"), btitle = document.getElementById("btitle");
+  var bnum = document.getElementById("bnum"), btot = document.getElementById("btot");
+  var prog = document.getElementById("prog");
+  var ov = document.getElementById("ov"), ovgrid = document.getElementById("ovgrid");
+  var i = 0;
+
+  btot.textContent = slides.length;
+
+  function scale() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var k = Math.min(w / 1920, h / 1080);
+    stage.style.transform = "translate(" + ((w - 1920 * k) / 2) + "px," +
+      ((h - 1080 * k) / 2) + "px) scale(" + k + ")";
+  }
+  window.addEventListener("resize", scale);
+  scale();
+
+  function go(n, push) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) {
+      var on = k === i;
+      s.classList.toggle("on", on);
+      s.setAttribute("aria-hidden", on ? "false" : "true");
+    });
+    var s = slides[i];
+    bsec.textContent = s.dataset.sec || "";
+    btitle.textContent = s.dataset.t || "";
+    bnum.textContent = i + 1;
+    prog.style.width = ((i + 1) / slides.length * 100) + "%";
+    [].forEach.call(ovgrid.children, function (b, k) { b.classList.toggle("cur", k === i); });
+    if (push !== false) history.replaceState(null, "", "#" + (i + 1));
+  }
+
+  // índice
+  slides.forEach(function (s, k) {
+    var b = document.createElement("button");
+    b.innerHTML = '<span class="n">' + (k + 1) + "</span><span>" +
+      (s.dataset.t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>";
+    b.addEventListener("click", function () { ov.classList.remove("on"); go(k); });
+    ovgrid.appendChild(b);
+  });
+  function toggleOv(force) {
+    var on = force === undefined ? !ov.classList.contains("on") : force;
+    ov.classList.toggle("on", on);
+    if (on) { var c = ovgrid.children[i]; if (c) c.scrollIntoView({ block: "center" }); }
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === "Escape") { toggleOv(false); return; }
+    if (k === "o" || k === "O") { e.preventDefault(); toggleOv(); return; }
+    if (ov.classList.contains("on")) return;
+    if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Enter") { e.preventDefault(); go(i + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); go(i - 1); }
+    else if (k === "Home") { e.preventDefault(); go(0); }
+    else if (k === "End") { e.preventDefault(); go(slides.length - 1); }
+    else if (k === "f" || k === "F") {
+      e.preventDefault();
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    }
+  });
+
+  // links internos do roteiro
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("[data-go]") : null;
+    if (a) { e.preventDefault(); go(parseInt(a.dataset.go, 10)); return; }
+    if (ov.classList.contains("on")) return;
+    if (e.target.closest && (e.target.closest(".chart-holder") || e.target.closest("#bar"))) return;
+    var r = fit.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width;
+    if (x > 0.62) go(i + 1); else if (x < 0.28) go(i - 1);
+  });
+
+  // toque
+  var tx = null;
+  document.addEventListener("touchstart", function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (tx === null) return;
+    var d = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(d) > 60) go(i + (d < 0 ? 1 : -1));
+  }, { passive: true });
+
+  var h = parseInt((location.hash || "").replace("#", ""), 10);
+  go(isNaN(h) ? 0 : h - 1);
+
+  // esconde a ajuda depois do primeiro avanço
+  var help = document.getElementById("help");
+  function hideHelp() { if (help) { help.style.opacity = 0; setTimeout(function () { help.style.display = "none"; }, 420); } }
+  setTimeout(hideHelp, 6000);
+  document.addEventListener("keydown", hideHelp, { once: true });
+})();
+</script>
